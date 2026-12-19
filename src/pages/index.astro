@@ -1,0 +1,1245 @@
+---
+import '../styles/global.css';
+const ids = [
+  '6d5ba1cd-f83d-4dc3-bcaf-efe85983d964.jpeg',
+  '18c70892-a6cb-417a-94f5-47a25f58104a.jpeg',
+  '6883ae12-b33f-4b48-b920-e3336625049b.jpeg',
+  'e39557c1-7630-4dd9-9ba2-36dc0eda07ba.jpg',
+  '53d474df-905b-4e8b-ba6e-72177ae92892.jpeg',
+  '059aad13-a3dc-4c2d-b5f3-ad33c27cf1d3.jpg',
+  'bce844b2-27fc-4b1a-92f3-4a2c683be1d1.jpg',
+  'e1fd3d44-b508-4801-ad9c-d650c1613830.jpg',
+  '81d1bf79-8625-449f-a8d0-96034c620b76.jpeg',
+  '95826c43-5e8b-4fcd-a201-1ee953dc5374.jpeg',
+  '6fcda9d7-29cd-4f60-88f0-8c91f87cea4d.jpeg',
+  '139e7ce2-5465-4072-9874-0d96df320f75.jpeg',
+  '18b7dfb2-d55f-4547-a283-cf20985145fd.jpeg',
+  '5c570288-98ed-424d-ad0c-31547b7484b1.jpeg',
+  '6b8b3e5e-8c4f-4702-b8b9-c83519237023.jpeg',
+  '020d7ff6-b236-4b34-b0ee-7f6dcebaff5f.jpeg',
+  '4ea9bd06-876b-48b6-ba94-89d200f18360.jpeg',
+  'de709470-4b6a-49cc-b20d-5694859379ce.jpeg',
+  '98b8289c-b246-44ad-ae17-23c7a3d81a8a.jpeg',
+  '6bc72da5-6f53-4ee8-a210-70156fac72f5.jpeg',
+  '97cf57cd-7555-4855-a67d-a3fe3383a582.jpeg',
+  '3bc1b8a4-8d96-4ae9-9188-c5c9a06b8a40.jpeg',
+  '61748be3-ae14-4c9e-96ba-8734a89bfa95.jpeg',
+  'dfc5c9a5-7f3c-4de2-8be0-146094723a5a.jpeg',
+  '243b2b49-7b61-4f6e-b104-4a5d3be63cf4.jpeg',
+  '207249f4-b64e-4747-902c-5699b1561bd6.jpeg',
+  'f4af13a8-10d2-4f17-92b8-3f2491c69229.jpeg',
+  'a5e918d9-6e71-4884-b9a2-a639b2c987e4.jpeg',
+  '12de14e5-c93d-4331-ab60-11df4c6a9f00.jpeg',
+  '211480a9-6f37-467a-bfe7-285b188671b8.jpeg',
+  '2746e8fa-41eb-4483-bbe3-73943d5a7fe9.jpeg',
+  '6f6bd12d-cf2e-4860-b4a3-9c0743e45685.jpeg',
+  '230a01cb-9e9b-40c4-8568-c493247f09f2.jpeg',
+  '473c5c1f-2cef-4dcb-9a85-97f57b1592cf.jpeg',
+  'da8da3ce-9a02-4006-93c9-1a37450c585f.jpg',
+  '9c421c9c-90a6-48b7-a8b8-d7b363534574.jpeg',
+  'ab1e2c06-b7d6-45b7-9768-a0a30332e96e.jpeg',
+  'ad661164-f1b9-4c88-8498-684c98a7edad.jpg',
+  '6dd70728-96f6-40f2-b6b4-e969db1d694c.jpg',
+  '616a066e-d5c2-4699-8c43-f3d7e3e9261c.jpeg',
+  '51db27f9-4c0b-4574-8ac2-f96af9fca623.jpeg',
+  'c76c34b6-0430-4b45-8616-714cf19041e9.jpeg',
+];
+const direct = new Set([
+  'e39557c1-7630-4dd9-9ba2-36dc0eda07ba.jpg',
+  '059aad13-a3dc-4c2d-b5f3-ad33c27cf1d3.jpg',
+  'bce844b2-27fc-4b1a-92f3-4a2c683be1d1.jpg',
+  'e1fd3d44-b508-4801-ad9c-d650c1613830.jpg',
+  'da8da3ce-9a02-4006-93c9-1a37450c585f.jpg',
+  'ad661164-f1b9-4c88-8498-684c98a7edad.jpg',
+  '6dd70728-96f6-40f2-b6b4-e969db1d694c.jpg',
+]);
+const miso = new Set([
+  '6883ae12-b33f-4b48-b920-e3336625049b.jpeg',
+  '230a01cb-9e9b-40c4-8568-c493247f09f2.jpeg',
+  '616a066e-d5c2-4699-8c43-f3d7e3e9261c.jpeg',
+]);
+const enc = new Set([
+  '5c570288-98ed-424d-ad0c-31547b7484b1.jpeg',
+  '9c421c9c-90a6-48b7-a8b8-d7b363534574.jpeg',
+  'ab1e2c06-b7d6-45b7-9768-a0a30332e96e.jpeg',
+  '51db27f9-4c0b-4574-8ac2-f96af9fca623.jpeg',
+  'c76c34b6-0430-4b45-8616-714cf19041e9.jpeg',
+]);
+const pic = (n) =>
+  'https://a0.muscache.com/im/pictures/' +
+  (direct.has(n)
+    ? n
+    : miso.has(n)
+      ? 'miso/Hosting-44161267/original/' + n
+      : enc.has(n)
+        ? 'hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDQxNjEyNjc%3D/original/' + n
+        : 'hosting/Hosting-44161267/original/' + n) +
+  '?im_w=960';
+const pools = [3, 5, 6, 7, 39, 2, 40, 41];
+const amen = [
+  ['≋', 'Vistas al mar y jardín'],
+  ['≈', 'Piscina comunitaria'],
+  ['◉', 'Acceso directo a la playa'],
+  ['❄', 'Aire acondicionado'],
+  ['⌁', 'WiFi 600 Mb + Ethernet'],
+  ['▣', 'Cocina equipada'],
+  ['♨', 'Lavadora'],
+  ['⌂', 'Terraza privada'],
+  ['P', 'Parking comunitario'],
+  ['◇', 'Mascotas bienvenidas'],
+  ['TV', 'TV 43” + Chromecast'],
+  ['↗', 'Llegada autónoma'],
+];
+const rateRows = [
+  ['abril', '825–880 €', 'short'],
+  ['mayo', '880–990 €', 'short'],
+  ['junio', '990–1.210 €', 'short'],
+  ['julio', '1.265–1.485 €', 'sunday'],
+  ['agosto', '1.540–1.595 €', 'sunday'],
+  ['septiembre', '1.100–1.320 €', 'short'],
+  ['octubre', '880–990 €', 'short'],
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head
+    ><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta
+      name="theme-color"
+      content="#102a43"
+    /><title>La Perla Cambrils — apartamento frente al mar</title><meta
+      name="description"
+      content="Apartamento frente al mar en Cambrils con terraza, piscina y acceso directo a la playa. Para 4 personas."
+    /><link rel="preconnect" href="https://a0.muscache.com" /><link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    /><link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    /></head
+  >
+  <body>
+    <header>
+      <a class="brand" href="#top"><b>La Perla</b><small>CAMBRILS · MEDITERRANI</small></a><button
+        class="menu"
+        aria-label="Menú">☰</button
+      ><nav>
+        <a href="#reserve" data-t="book">Reservar</a><a href="#gallery" data-t="gallery">Galería</a><a
+          href="#apartment"
+          data-t="apartment">El apartamento</a>
+      </nav><div class="langs">
+        {['ca', 'es', 'fr', 'en'].map((l) => <button data-lang={l}>{l.toUpperCase()}</button>)}
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <img
+          src={import.meta.env.BASE_URL + 'hero-beach-sunset.png'}
+          alt="Pareja frente al Mediterráneo"
+        /><div class="shade"></div><div class="hero-copy">
+          <p class="eyebrow" data-t="kicker">PRIMERA LÍNEA · CAMBRILS</p><h1>
+            La Perla<br /><em>Cambrils</em>
+          </h1><p data-t="hero">
+            Tu terraza sobre el Mediterráneo. Despierta con el mar, cruza el jardín y pisa la arena.
+          </p><div class="actions">
+            <a class="btn" href="#reserve" data-t="availability">Ver disponibilidad</a><a
+              class="rating"
+              href="#reviews"
+              ><small class="rating-label" data-t="airbnbRating">NUESTRA VALORACIÓN EN AIRBNB:</small><strong
+                >4,8</strong
+              ><span>★★★★★<small data-t="reviews30">30 reseñas de huéspedes</small></span></a>
+          </div>
+        </div>
+      </section>
+      <section class="section apartment" id="apartment">
+        <div class="heading reveal"><p class="eyebrow coral" data-t="apartment">EL APARTAMENTO</p></div><div
+          class="intro"
+        >
+          <div class="reveal">
+            <p class="lead" data-t="lead">
+              Un apartamento luminoso y tranquilo en primera línea, con una gran terraza prácticamente sobre
+              la playa y vistas directas al Mediterráneo desde todas las estancias.
+            </p><p data-t="body">
+              Pensado para desayunos al sol, cenas sin prisa y días que empiezan descalzos. Cocina abierta
+              equipada, aire acondicionado, WiFi de 600 Mb y todo lo necesario.
+            </p>
+          </div><div class="facts reveal">
+            {
+              [
+                ['4', 'huéspedes', 'guests'],
+                ['1', 'dormitorio', 'bedroom'],
+                ['3', 'camas', 'beds'],
+                ['1', 'baño', 'bath'],
+              ].map(([n, s, k]) => (
+                <div>
+                  <>
+                    <b>{n}</b>
+                    <span data-t={k}>{s}</span>
+                  </>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="terrace-feature reveal">
+          <img
+            src={import.meta.env.BASE_URL + 'terrace-feature.webp'}
+            alt="Terraza con vistas al Mediterráneo"
+          /><div class="terrace-copy">
+            <h2 data-t="seaHome">Aquí el mar no es una vista.<br />Es parte de la casa.</h2>
+          </div>
+        </div>
+        <div class="amenities reveal">
+          <h3 data-t="everything">Todo lo necesario, y el mar</h3><div>
+            {
+              amen.map(([i, s], x) => (
+                <p>
+                  <>
+                    <i>{i}</i>
+                    <span data-amen={x}>{s}</span>
+                  </>
+                </p>
+              ))
+            }
+          </div><small data-t="parking"
+            >El parking comunitario dispone de 5 plazas compartidas, no reservables ni garantizadas.</small>
+        </div>
+      </section>
+      <section class="pool">
+        <div class="pool-scene">
+          <img
+            src={import.meta.env.BASE_URL + 'pool-illustration.png'}
+            alt="Ilustración de piscina mediterránea"
+          /><div class="sun"></div><div class="splash">
+            {Array.from({ length: 9 }).map((_, i) => <i style={'--i:' + i} />)}
+          </div><div class="pool-copy reveal">
+            <p class="eyebrow" data-t="anotherDip">UN BAÑO MÁS</p><h2 data-t="sunPool">
+              Del sol<br />a la piscina.
+            </h2><p data-t="poolBody">
+              Piscina comunitaria, jardín y ducha exterior. Abierta todo el año, a un paso del apartamento y a
+              otro de la playa.
+            </p>
+          </div>
+        </div><div class="pool-strip">
+          {
+            pools.map((x, i) => (
+              <button class="openpic" data-src={pic(ids[x])}>
+                <img src={pic(ids[x])} alt={'Piscina ' + (i + 1)} loading="lazy" />
+              </button>
+            ))
+          }
+        </div>
+      </section>
+      <section class="section gallery" id="gallery">
+        <div class="heading reveal">
+          <p class="eyebrow coral">42 MOMENTS</p><h2 data-t="know">Conócela<br />antes de llegar.</h2><p
+            data-t="everyCorner"
+          >
+            Cada rincón del apartamento, la terraza, el jardín y la piscina.
+          </p>
+        </div><div class="photos">
+          {
+            ids.map((p, i) => (
+              <button class:list={['openpic', 'reveal', { extra: i >= 12 }]} data-src={pic(p)}>
+                <img src={pic(p)} alt={'La Perla — foto ' + (i + 1)} loading="lazy" />
+              </button>
+            ))
+          }
+        </div><button class="more" data-t="allPhotos">Ver las 42 fotos</button>
+      </section>
+      <section class="section reviews" id="reviews">
+        <div class="rating-card reveal">
+          <div>
+            <small class="rating-label" data-t="airbnbRating">NUESTRA VALORACIÓN EN AIRBNB:</small><strong
+              >4,8</strong
+            ><span>★★★★★<small data-t="rated">Valoración de 30 huéspedes</small></span>
+          </div><div>
+            {
+              [
+                ['location', 'Ubicación', '5,0'],
+                ['communication', 'Comunicación', '5,0'],
+                ['accuracy', 'Exactitud', '4,9'],
+                ['checkin', 'Llegada', '4,9'],
+              ].map(([k, s, n]) => (
+                <p>
+                  <>
+                    <span data-t={k}>{s}</span>
+                    <b>{n}</b>
+                  </>
+                </p>
+              ))
+            }
+          </div>
+        </div><div class="review-head reveal">
+          <p class="eyebrow" data-t="theySay">LO DICEN ELLOS</p><h2 data-t="memory">
+            El recuerdo<br />que se llevan.
+          </h2>
+        </div><div class="review-grid">
+          <article>
+            <i>★★★★★</i><blockquote>“Situación inmejorable.”</blockquote><p data-t="r1">
+              Cómodo, limpio y tranquilo. Un lugar al que volver.
+            </p><footer>José Luis · 2026</footer>
+          </article><article>
+            <i>★★★★★</i><blockquote>“Renovado, limpio y acogedor.”</blockquote><p data-t="r2">
+              Entrada fácil, anfitrión atento y una estancia espectacular.
+            </p><footer>Pilar · 2026</footer>
+          </article><article>
+            <i>★★★★★</i><blockquote>“Excelentes vistas al mar.”</blockquote><p data-t="r3">
+              Muy bien equipado y con una comunicación excepcional.
+            </p><footer>Iain · 2025</footer>
+          </article>
+        </div>
+      </section>
+      <section class="section booking" id="reserve">
+        <div class="reveal">
+          <p class="eyebrow coral" data-t="stay">TU ESTANCIA</p><h2 data-t="choose">
+            Elige tus días<br />junto al mar.
+          </h2><p data-t="bookBody">
+            Selecciona tus fechas y escríbeme para confirmar disponibilidad y recibir el mejor precio
+            reservando directamente.
+          </p><ul>
+            <li>✓ <span data-t="self">Llegada autónoma</span></li><li>
+              ✓ <span data-t="pets">Se admiten mascotas</span>
+            </li><li>✓ <span data-t="long">Estancias largas</span></li>
+          </ul><div class="direct-callout">
+            <span class="eyebrow" data-t="directTitle">RESERVA DIRECTA</span><strong data-t="directBenefit"
+              >Una atención más personal y un descuento especial por reservar directamente.</strong
+            ><a href="#inquiry" data-t="directCta">Escríbeme y te confirmo disponibilidad y precio</a>
+          </div><div class="rate-card">
+            <div class="rate-title">
+              <span class="eyebrow" data-t="pricesTitle">Tabla de precios 2027</span><span data-t="pricesNote"
+                >Los precios incluyen un 10% de IVA. La limpieza del apartamento, toallas, sábanas, y básicos
+                de limpieza y baño.</span>
+            </div>{
+              rateRows.map(([m, price, rule]) => (
+                <div class="rate-row">
+                  <>
+                    <b data-rate-month={m}>{m}</b>
+                    <strong>{price}</strong>
+                    <span data-rate-rule={rule}>
+                      {rule === 'sunday' ? 'domingo → domingo' : 'Desde dos noches'}
+                    </span>
+                  </>
+                </div>
+              ))
+            }
+          </div>
+        </div><div class="calendar reveal">
+          <div class="cal-head">
+            <button id="prev" aria-label="Mes anterior">←</button><h3 id="month"></h3><button
+              id="next"
+              aria-label="Mes siguiente">→</button>
+          </div><div class="booking-fields">
+            <div class="field-grid">
+              <label
+                ><span data-t="guestsLabel">Personas</span><select id="guest-count" name="guests"
+                  ><option value="1">1</option><option value="2" selected>2</option><option value="3"
+                    >3</option
+                  ><option value="4">4</option></select
+                ></label
+              ><label
+                ><span data-t="adultsLabel">Adultos</span><select id="adult-count" name="adults"
+                  ><option value="1" selected>1</option><option value="2">2</option><option value="3"
+                    >3</option
+                  ><option value="4">4</option></select
+                ></label
+              ><label
+                ><span data-t="petsQuestion">¿Lleváis mascota?</span><select id="has-pets"
+                  ><option value="0" data-t="no">No</option><option value="1" data-t="yes">Sí</option></select
+                ></label
+              ><label id="pet-count-wrap" hidden
+                ><span data-t="petCountLabel">¿Cuántas?</span><select id="pet-count" name="pets"
+                  ><option value="1">1</option><option value="2">2</option><option value="3">3</option><option
+                    value="4">4</option
+                  ></select
+                ></label>
+            </div><p class="guest-note" id="guest-note" data-t="guestNote">
+              Máximo 4 personas. Los menores de 17 años no pagan tasa turística.
+            </p>
+          </div><div id="week" class="week"></div><div id="days" class="days"></div><p class="legend">
+            <span><i class="legend-swatch available"></i><i data-t="available">A consultar</i></span><span
+              ><i class="legend-swatch selected"></i><i data-t="selected">Seleccionado</i></span>
+          </p><div class="selection" id="selection" data-t="selectDates">
+            Selecciona entrada y salida para consultar el precio
+          </div><div class="quote" id="quote" hidden></div><small data-t="finalAvailability"
+            >Disponibilidad final confirmada por email</small
+          ><form
+            class="inquiry"
+            id="inquiry"
+            action="https://formsubmit.co/hola@laperlacambrils.com"
+            method="POST"
+          >
+            <input
+              type="hidden"
+              name="_subject"
+              value="Consulta de disponibilidad — La Perla Cambrils"
+            /><input type="hidden" name="_template" value="table" /><input
+              type="hidden"
+              name="_captcha"
+              value="false"
+            /><input
+              type="hidden"
+              name="_next"
+              value={new URL(import.meta.env.BASE_URL + '#reserve', Astro.site).href}
+            /><input type="hidden" name="Fechas seleccionadas" id="selected-dates" /><input
+              type="hidden"
+              name="Precio orientativo"
+              id="selected-price"
+            /><input type="hidden" name="Personas" id="selected-guests" /><input
+              type="hidden"
+              name="Adultos"
+              id="selected-adults"
+            /><input type="hidden" name="Mascotas" id="selected-pets" /><label
+              ><span data-t="yourEmail">Tu email</span><input
+                type="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="nombre@ejemplo.com"
+              /></label
+            ><label
+              ><span data-t="yourPhone">Teléfono</span><input
+                type="tel"
+                name="phone"
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder="+34 600 000 000"
+              /></label
+            ><label
+              ><span data-t="yourMessage">Comentario</span><textarea
+                name="message"
+                id="message"
+                rows="3"
+                placeholder="¿Qué fechas te interesan?"></textarea></label
+            ><button class="btn" type="submit" data-t="sendInquiry">Solicitar disponibilidad</button><p
+              class="form-note"
+              data-t="formNote"
+            >
+              Te responderé personalmente confirmando disponibilidad y precio.
+            </p>
+          </form><a class="airbnb-link" href="#inquiry" data-t="bookAirbnb"
+            >Contactar para confirmar precio</a>
+        </div><div class="booking-photo reveal">
+          <img
+            src={import.meta.env.BASE_URL + 'terrassa1.jpg'}
+            alt="Terraza de La Perla con vistas al mar"
+            loading="lazy"
+          /><p data-t="bookingPhotoCaption">Un desayuno frente al Mediterráneo y todo el día por delante.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <a class="brand" href="#top"><b>La Perla</b><small>CAMBRILS · MEDITERRANI</small></a><p
+          data-t="footer"
+        >
+          Primera línea de mar. Un apartamento para vivir Cambrils a otro ritmo.
+        </p>
+      </div><div>
+        <b data-t="registration">Registro turístico</b><span>HUTT-057196</span><span
+          >ESFCTU00004303100024793000000000000000000HUTT-0571968</span>
+      </div><div>
+        <a href="#apartment" data-t="apartment">El apartamento</a><a href="#gallery" data-t="gallery"
+          >Galería</a
+        ><a href="#reserve" data-t="book">Reservar</a><a href="#inquiry" data-t="bookAirbnb"
+          >Contacto directo</a>
+      </div>
+    </footer>
+    <dialog>
+      <button class="lightbox-close" aria-label="Cerrar">×</button><button
+        class="lightbox-prev"
+        aria-label="Foto anterior">‹</button
+      ><img alt="Vista ampliada" /><button class="lightbox-next" aria-label="Foto siguiente">›</button><p
+        class="lightbox-count"
+      >
+      </p>
+    </dialog>
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      gsap.registerPlugin(ScrollTrigger);
+      const T = {
+        es: {
+          airbnbRating: 'NUESTRA VALORACIÓN EN AIRBNB:',
+          book: 'Reservar',
+          gallery: 'Galería',
+          apartment: 'El apartamento',
+          kicker: 'PRIMERA LÍNEA · CAMBRILS',
+          hero: 'Tu terraza sobre el Mediterráneo. Despierta con el mar, cruza el jardín y pisa la arena.',
+          availability: 'Ver disponibilidad',
+          reviews30: '30 reseñas de huéspedes',
+          seaHome: 'Aquí el mar no es una vista.<br>Es parte de la casa.',
+          lead: 'Un apartamento luminoso y tranquilo en primera línea, con una gran terraza prácticamente sobre la playa y vistas directas al Mediterráneo desde todas las estancias.',
+          body: 'Pensado para desayunos al sol, cenas sin prisa y días que empiezan descalzos. Cocina abierta equipada, aire acondicionado, WiFi de 600 Mb y todo lo necesario.',
+          guests: 'huéspedes',
+          bedroom: 'dormitorio',
+          beds: 'camas',
+          bath: 'baño',
+          living: 'Salón',
+          bunks: 'Una litera integrada',
+          everything: 'Todo lo necesario, y el mar',
+          parking: 'El parking comunitario dispone de 5 plazas compartidas, no reservables ni garantizadas.',
+          anotherDip: 'UN BAÑO MÁS',
+          sunPool: 'Del sol<br>a la piscina.',
+          poolBody:
+            'Piscina comunitaria, jardín y ducha exterior. Abierta todo el año, a un paso del apartamento y a otro de la playa.',
+          know: 'Conócela<br>antes de llegar.',
+          everyCorner: 'Cada rincón del apartamento, la terraza, el jardín y la piscina.',
+          allPhotos: 'Ver las 42 fotos',
+          less: 'Mostrar menos',
+          rated: 'Valoración de 30 huéspedes',
+          location: 'Ubicación',
+          communication: 'Comunicación',
+          accuracy: 'Exactitud',
+          checkin: 'Llegada',
+          theySay: 'LO DICEN ELLOS',
+          memory: 'El recuerdo<br>que se llevan.',
+          r1: 'Cómodo, limpio y tranquilo. Un lugar al que volver.',
+          r2: 'Entrada fácil, anfitrión atento y una estancia espectacular.',
+          r3: 'Muy bien equipado y con una comunicación excepcional.',
+          stay: 'TU ESTANCIA',
+          choose: 'Elige tus días<br>junto al mar.',
+          bookBody:
+            'Selecciona tus fechas y escríbeme para confirmar disponibilidad y recibir el mejor precio reservando directamente.',
+          self: 'Llegada autónoma',
+          pets: 'Se admiten mascotas',
+          long: 'Estancias largas',
+          available: 'A consultar',
+          occupied: 'Ocupado',
+          selected: 'Seleccionado',
+          finalAvailability: 'Disponibilidad final confirmada por email',
+          bookAirbnb: 'Contactar para confirmar precio',
+          footer: 'Primera línea de mar. Un apartamento para vivir Cambrils a otro ritmo.',
+          registration: 'Registro turístico',
+          directTitle: 'RESERVA DIRECTA',
+          directBenefit: 'Una atención más personal y un descuento especial por reservar directamente.',
+          directCta: 'Escríbeme y te confirmo disponibilidad y precio',
+          pricesTitle: 'Tabla de precios 2027',
+          pricesNote:
+            'Los precios incluyen un 10% de IVA. La limpieza del apartamento, toallas, sábanas, y básicos de limpieza y baño.',
+          rateSunday: 'domingo → domingo',
+          rateShort: 'Desde dos noches',
+          selectDates: 'Selecciona entrada y salida para consultar el precio',
+          selectExit: 'Ahora selecciona la salida',
+          estimated: 'Precio orientativo',
+          week: 'semana',
+          weeks: 'semanas',
+          nights: 'noches',
+          subject: 'sujeto a confirmación',
+          sundayOnly: 'En julio y agosto las estancias son de domingo a domingo.',
+          minStay: 'La estancia mínima fuera de julio y agosto es de 2 noches.',
+          toConfirm: 'A confirmar por email',
+          tablePrice: 'Precio según tabla',
+        },
+        ca: {
+          airbnbRating: 'LA NOSTRA VALORACIÓ A AIRBNB:',
+          book: 'Reservar',
+          gallery: 'Galeria',
+          apartment: 'L’apartament',
+          kicker: 'PRIMERA LÍNIA · CAMBRILS',
+          hero: 'La teva terrassa sobre el Mediterrani. Desperta amb el mar, travessa el jardí i trepitja la sorra.',
+          availability: 'Veure disponibilitat',
+          reviews30: '30 ressenyes de hostes',
+          seaHome: 'Aquí el mar no és una vista.<br>És part de la casa.',
+          lead: 'Un apartament lluminós i tranquil en primera línia, amb una gran terrassa pràcticament sobre la platja i vistes directes al Mediterrani des de totes les estances.',
+          body: 'Pensat per esmorzar al sol, sopar sense presses i començar el dia descalç. Cuina equipada, aire condicionat i WiFi de 600 Mb.',
+          guests: 'hostes',
+          bedroom: 'dormitori',
+          beds: 'llits',
+          bath: 'bany',
+          living: 'Sala d’estar',
+          bunks: 'Una llitera integrada',
+          everything: 'Tot el necessari, i el mar',
+          parking: 'L’aparcament comunitari té 5 places compartides, no reservables ni garantides.',
+          anotherDip: 'UN BANY MÉS',
+          sunPool: 'Del sol<br>a la piscina.',
+          poolBody:
+            'Piscina comunitària, jardí i dutxa exterior. Oberta tot l’any, a un pas de l’apartament i de la platja.',
+          know: 'Coneix-la<br>abans d’arribar.',
+          everyCorner: 'Cada racó de l’apartament, la terrassa, el jardí i la piscina.',
+          allPhotos: 'Veure les 42 fotos',
+          less: 'Mostrar menys',
+          rated: 'Valoració de 30 hostes',
+          location: 'Ubicació',
+          communication: 'Comunicació',
+          accuracy: 'Exactitud',
+          checkin: 'Arribada',
+          theySay: 'HO DIUEN ELLS',
+          memory: 'El record<br>que s’emporten.',
+          r1: 'Còmode, net i tranquil. Un lloc on tornar.',
+          r2: 'Entrada fàcil, amfitrió atent i una estada espectacular.',
+          r3: 'Molt ben equipat i amb una comunicació excepcional.',
+          stay: 'LA TEVA ESTADA',
+          choose: 'Tria els teus dies<br>al costat del mar.',
+          bookBody:
+            'Selecciona les dates i escriu-me per confirmar disponibilitat i rebre el millor preu reservant directament.',
+          self: 'Arribada autònoma',
+          pets: 'S’admeten mascotes',
+          long: 'Estades llargues',
+          available: 'A consultar',
+          occupied: 'Ocupat',
+          selected: 'Seleccionat',
+          finalAvailability: 'Disponibilitat final confirmada per email',
+          bookAirbnb: 'Contactar per confirmar el preu',
+          footer: 'Primera línia de mar. Un apartament per viure Cambrils a un altre ritme.',
+          registration: 'Registre turístic',
+          directTitle: 'RESERVA DIRECTA',
+          directBenefit: 'Una atenció més personal i un descompte especial per reservar directament.',
+          directCta: 'Escriu-me i et confirmaré disponibilitat i preu',
+          pricesTitle: 'Taula de preus 2027',
+          pricesNote:
+            'Els preus inclouen un 10% d’IVA. La neteja de l’apartament, tovalloles, llençols i bàsics de neteja i bany.',
+          rateSunday: 'diumenge → diumenge',
+          rateShort: 'Des de dues nits',
+          selectDates: 'Selecciona entrada i sortida per consultar el preu',
+          selectExit: 'Ara selecciona la sortida',
+          estimated: 'Preu orientatiu',
+          week: 'setmana',
+          weeks: 'setmanes',
+          nights: 'nits',
+          subject: 'subjecte a confirmació',
+          sundayOnly: 'Al juliol i l’agost les estades són de diumenge a diumenge.',
+          minStay: 'L’estada mínima fora de juliol i agost és de 2 nits.',
+          toConfirm: 'A confirmar per email',
+          tablePrice: 'Preu segons la taula',
+        },
+        fr: {
+          airbnbRating: 'NOTRE NOTE SUR AIRBNB :',
+          book: 'Réserver',
+          gallery: 'Galerie',
+          apartment: 'L’appartement',
+          kicker: 'FRONT DE MER · CAMBRILS',
+          hero: 'Votre terrasse sur la Méditerranée. Réveillez-vous face à la mer et marchez sur le sable.',
+          availability: 'Voir les disponibilités',
+          reviews30: '30 avis de voyageurs',
+          seaHome: 'Ici, la mer n’est pas une vue.<br>Elle fait partie de la maison.',
+          lead: 'Un appartement lumineux et paisible en front de mer, avec une grande terrasse presque sur la plage et une vue directe depuis chaque pièce.',
+          body: 'Pour les petits déjeuners au soleil et les dîners sans hâte. Cuisine équipée, climatisation et WiFi 600 Mb.',
+          guests: 'voyageurs',
+          bedroom: 'chambre',
+          beds: 'lits',
+          bath: 'salle de bain',
+          living: 'Salon',
+          bunks: 'Un lit superposé intégré',
+          everything: 'Tout le nécessaire, et la mer',
+          parking: 'Le parking commun dispose de 5 places partagées, non réservables et non garanties.',
+          anotherDip: 'UN BAIN DE PLUS',
+          sunPool: 'Du soleil<br>à la piscine.',
+          poolBody:
+            'Piscine partagée, jardin et douche extérieure. Ouverte toute l’année, à deux pas de la plage.',
+          know: 'Découvrez-la<br>avant d’arriver.',
+          everyCorner: 'Chaque recoin de l’appartement, de la terrasse, du jardin et de la piscine.',
+          allPhotos: 'Voir les 42 photos',
+          less: 'Afficher moins',
+          rated: 'Note de 30 voyageurs',
+          location: 'Emplacement',
+          communication: 'Communication',
+          accuracy: 'Précision',
+          checkin: 'Arrivée',
+          theySay: 'ILS LE DISENT',
+          memory: 'Le souvenir<br>qu’ils emportent.',
+          r1: 'Confortable, propre et calme. Un endroit où revenir.',
+          r2: 'Arrivée facile, hôte attentionné et séjour remarquable.',
+          r3: 'Très bien équipé avec une communication exceptionnelle.',
+          stay: 'VOTRE SÉJOUR',
+          choose: 'Choisissez vos jours<br>au bord de la mer.',
+          bookBody:
+            'Sélectionnez vos dates et écrivez-moi pour confirmer la disponibilité et recevoir le meilleur prix en réservant directement.',
+          self: 'Arrivée autonome',
+          pets: 'Animaux acceptés',
+          long: 'Longs séjours',
+          available: 'Sur demande',
+          occupied: 'Occupé',
+          selected: 'Sélectionné',
+          finalAvailability: 'Disponibilité finale confirmée par email',
+          bookAirbnb: 'Contacter pour confirmer le prix',
+          footer: 'Front de mer. Un appartement pour vivre Cambrils à un autre rythme.',
+          registration: 'Numéro d’enregistrement',
+          directTitle: 'RÉSERVATION DIRECTE',
+          directBenefit: 'Un échange plus personnel et une remise spéciale en réservant directement.',
+          directCta: 'Écrivez-moi pour confirmer disponibilité et prix',
+          pricesTitle: 'Tableau des prix 2027',
+          pricesNote:
+            'Les prix incluent 10 % de TVA, le ménage de l’appartement, les serviettes, les draps et les produits essentiels de nettoyage et de salle de bain.',
+          rateSunday: 'dimanche → dimanche',
+          rateShort: 'À partir de deux nuits',
+          selectDates: 'Sélectionnez l’arrivée et le départ pour voir le prix',
+          selectExit: 'Sélectionnez maintenant le départ',
+          estimated: 'Prix indicatif',
+          week: 'semaine',
+          weeks: 'semaines',
+          nights: 'nuits',
+          subject: 'sous réserve de confirmation',
+          sundayOnly: 'En juillet et août, les séjours vont du dimanche au dimanche.',
+          minStay: 'Hors juillet et août, le séjour minimum est de 2 nuits.',
+          toConfirm: 'À confirmer par email',
+          tablePrice: 'Prix selon le tableau',
+        },
+        en: {
+          airbnbRating: 'OUR AIRBNB RATING:',
+          book: 'Book',
+          gallery: 'Gallery',
+          apartment: 'The apartment',
+          kicker: 'BEACHFRONT · CAMBRILS',
+          hero: 'Your terrace above the Mediterranean. Wake up to the sea, cross the garden and step onto the sand.',
+          availability: 'Check availability',
+          reviews30: '30 guest reviews',
+          seaHome: 'Here the sea is not a view.<br>It is part of the home.',
+          lead: 'A bright, peaceful beachfront apartment with a large terrace almost over the beach and direct Mediterranean views from every room.',
+          body: 'Made for sunny breakfasts and slow dinners. Equipped kitchen, air conditioning and 600 Mb WiFi.',
+          guests: 'guests',
+          bedroom: 'bedroom',
+          beds: 'beds',
+          bath: 'bathroom',
+          living: 'Living room',
+          bunks: 'One built-in bunk bed',
+          everything: 'Everything you need, plus the sea',
+          parking: 'The shared car park has 5 spaces; they cannot be reserved or guaranteed.',
+          anotherDip: 'ONE MORE DIP',
+          sunPool: 'From the sun<br>into the pool.',
+          poolBody:
+            'Shared pool, garden and outdoor shower. Open year-round, steps from the apartment and beach.',
+          know: 'Know it<br>before you arrive.',
+          everyCorner: 'Every corner of the apartment, terrace, garden and pool.',
+          allPhotos: 'See all 42 photos',
+          less: 'Show less',
+          rated: 'Rated by 30 guests',
+          location: 'Location',
+          communication: 'Communication',
+          accuracy: 'Accuracy',
+          checkin: 'Check-in',
+          theySay: 'IN THEIR WORDS',
+          memory: 'The memory<br>they take home.',
+          r1: 'Comfortable, clean and peaceful. A place to return to.',
+          r2: 'Easy check-in, attentive host and a wonderful stay.',
+          r3: 'Very well equipped, with outstanding communication.',
+          stay: 'YOUR STAY',
+          choose: 'Choose your days<br>by the sea.',
+          bookBody:
+            'Select your dates and contact me to confirm availability and receive the best direct-booking price.',
+          self: 'Self check-in',
+          pets: 'Pets allowed',
+          long: 'Long stays',
+          available: 'On request',
+          occupied: 'Booked',
+          selected: 'Selected',
+          finalAvailability: 'Final availability confirmed by email',
+          bookAirbnb: 'Contact to confirm the price',
+          footer: 'Beachfront. An apartment for experiencing Cambrils at a different pace.',
+          registration: 'Tourist registration',
+          directTitle: 'DIRECT BOOKING',
+          directBenefit: 'A more personal service and a special discount when you book directly.',
+          directCta: 'Write to me to confirm availability and price',
+          pricesTitle: '2027 price table',
+          pricesNote:
+            'Prices include 10% VAT, apartment cleaning, towels, bed linen and basic cleaning and bathroom supplies.',
+          rateSunday: 'Sunday → Sunday',
+          rateShort: 'From two nights',
+          selectDates: 'Select check-in and check-out to see the price',
+          selectExit: 'Now select your check-out date',
+          estimated: 'Estimated price',
+          week: 'week',
+          weeks: 'weeks',
+          nights: 'nights',
+          subject: 'subject to confirmation',
+          sundayOnly: 'In July and August, stays run Sunday to Sunday.',
+          minStay: 'Outside July and August, the minimum stay is 2 nights.',
+          toConfirm: 'To be confirmed by email',
+          tablePrice: 'Price from the table',
+        },
+      };
+      const rateNames = {
+        es: {
+          abril: 'abril',
+          mayo: 'mayo',
+          junio: 'junio',
+          julio: 'julio',
+          agosto: 'agosto',
+          septiembre: 'septiembre',
+          octubre: 'octubre',
+        },
+        ca: {
+          abril: 'abril',
+          mayo: 'maig',
+          junio: 'juny',
+          julio: 'juliol',
+          agosto: 'agost',
+          septiembre: 'setembre',
+          octubre: 'octubre',
+        },
+        fr: {
+          abril: 'avril',
+          mayo: 'mai',
+          junio: 'juin',
+          julio: 'juillet',
+          agosto: 'août',
+          septiembre: 'septembre',
+          octubre: 'octobre',
+        },
+        en: {
+          abril: 'April',
+          mayo: 'May',
+          junio: 'June',
+          julio: 'July',
+          agosto: 'August',
+          septiembre: 'September',
+          octubre: 'October',
+        },
+      };
+      const formLabels = {
+        es: {
+          yourEmail: 'Tu email',
+          yourPhone: 'Teléfono',
+          yourMessage: 'Comentario',
+          sendInquiry: 'Solicitar disponibilidad',
+          formNote: 'Te responderé personalmente confirmando disponibilidad y precio.',
+        },
+        ca: {
+          yourEmail: 'El teu email',
+          yourPhone: 'Telèfon',
+          yourMessage: 'Comentari',
+          sendInquiry: 'Sol·licitar disponibilitat',
+          formNote: 'Et respondré personalment confirmant disponibilitat i preu.',
+        },
+        fr: {
+          yourEmail: 'Votre email',
+          yourPhone: 'Téléphone',
+          yourMessage: 'Commentaire',
+          sendInquiry: 'Demander la disponibilité',
+          formNote: 'Je vous répondrai personnellement pour confirmer la disponibilité et le prix.',
+        },
+        en: {
+          yourEmail: 'Your email',
+          yourPhone: 'Phone',
+          yourMessage: 'Comment',
+          sendInquiry: 'Request availability',
+          formNote: 'I will reply personally to confirm availability and price.',
+        },
+      };
+      Object.keys(formLabels).forEach((l) => Object.assign(T[l], formLabels[l]));
+      const bookingCopy = {
+        es: {
+          guestsLabel: 'Personas',
+          adultsLabel: 'Adultos',
+          petsQuestion: '¿Lleváis mascota?',
+          petCountLabel: '¿Cuántas?',
+          yes: 'Sí',
+          no: 'No',
+          guestNote: 'Máximo 4 personas. Los menores de 17 años no pagan tasa turística.',
+          stayConcept: 'La estancia',
+          cleaningConcept: 'Limpieza',
+          petsConcept: 'Mascotas',
+          vatConcept: 'IVA incluido (10%)',
+          touristTaxConcept: 'Tasa turística',
+          totalConcept: 'Total estimado',
+          bookingPhotoCaption: 'Un desayuno frente al Mediterráneo y todo el día por delante.',
+          perNight: 'por noche',
+          perStay: 'por estancia',
+          guestsError: 'El número de adultos no puede superar el total de personas.',
+          quoteNote: 'Precio calculado según la tabla de 2027. Confirmación final por email.',
+        },
+        ca: {
+          guestsLabel: 'Persones',
+          adultsLabel: 'Adults',
+          petsQuestion: 'Porteu mascota?',
+          petCountLabel: 'Quantes?',
+          yes: 'Sí',
+          no: 'No',
+          guestNote: 'Màxim 4 persones. Els menors de 17 anys no paguen la taxa turística.',
+          stayConcept: 'L’estada',
+          cleaningConcept: 'Neteja',
+          petsConcept: 'Mascotes',
+          vatConcept: 'IVA inclòs (10%)',
+          touristTaxConcept: 'Taxa turística',
+          totalConcept: 'Total estimat',
+          bookingPhotoCaption: 'Un esmorzar davant del Mediterrani i tot el dia per davant.',
+          perNight: 'per nit',
+          perStay: 'per estada',
+          guestsError: 'El nombre d’adults no pot superar el total de persones.',
+          quoteNote: 'Preu calculat segons la taula de 2027. Confirmació final per email.',
+        },
+        fr: {
+          guestsLabel: 'Voyageurs',
+          adultsLabel: 'Adultes',
+          petsQuestion: 'Voyagez-vous avec un animal ?',
+          petCountLabel: 'Combien ?',
+          yes: 'Oui',
+          no: 'Non',
+          guestNote: 'Maximum 4 personnes. Les moins de 17 ans ne paient pas la taxe touristique.',
+          stayConcept: 'Le séjour',
+          cleaningConcept: 'Ménage',
+          petsConcept: 'Animaux',
+          vatConcept: 'TVA incluse (10 %)',
+          touristTaxConcept: 'Taxe touristique',
+          totalConcept: 'Total estimé',
+          bookingPhotoCaption: 'Un petit déjeuner face à la Méditerranée et toute la journée devant vous.',
+          perNight: 'par nuit',
+          perStay: 'par séjour',
+          guestsError: 'Le nombre d’adultes ne peut pas dépasser le nombre de voyageurs.',
+          quoteNote: 'Prix calculé selon le tableau 2027. Confirmation finale par email.',
+        },
+        en: {
+          guestsLabel: 'Guests',
+          adultsLabel: 'Adults',
+          petsQuestion: 'Are you bringing a pet?',
+          petCountLabel: 'How many?',
+          yes: 'Yes',
+          no: 'No',
+          guestNote: 'Maximum 4 guests. Children under 17 do not pay tourist tax.',
+          stayConcept: 'Stay',
+          cleaningConcept: 'Cleaning',
+          petsConcept: 'Pets',
+          vatConcept: 'VAT included (10%)',
+          touristTaxConcept: 'Tourist tax',
+          totalConcept: 'Estimated total',
+          bookingPhotoCaption: 'Breakfast facing the Mediterranean, with the whole day ahead.',
+          perNight: 'per night',
+          perStay: 'per stay',
+          guestsError: 'Adults cannot exceed the total number of guests.',
+          quoteNote: 'Price calculated from the 2027 table. Final confirmation by email.',
+        },
+      };
+      Object.keys(bookingCopy).forEach((l) => Object.assign(T[l], bookingCopy[l]));
+      const A = {
+        es: [
+          'Vistas al mar y jardín',
+          'Piscina comunitaria',
+          'Acceso directo a la playa',
+          'Aire acondicionado',
+          'WiFi 600 Mb + Ethernet',
+          'Cocina equipada',
+          'Lavadora',
+          'Terraza privada',
+          'Parking comunitario',
+          'Mascotas bienvenidas',
+          'TV 43” + Chromecast',
+          'Llegada autónoma',
+        ],
+        ca: [
+          'Vistes al mar i al jardí',
+          'Piscina comunitària',
+          'Accés directe a la platja',
+          'Aire condicionat',
+          'WiFi 600 Mb + Ethernet',
+          'Cuina equipada',
+          'Rentadora',
+          'Terrassa privada',
+          'Aparcament comunitari',
+          'Mascotes benvingudes',
+          'TV 43” + Chromecast',
+          'Arribada autònoma',
+        ],
+        fr: [
+          'Vue mer et jardin',
+          'Piscine partagée',
+          'Accès direct à la plage',
+          'Climatisation',
+          'WiFi 600 Mb + Ethernet',
+          'Cuisine équipée',
+          'Lave-linge',
+          'Terrasse privée',
+          'Parking partagé',
+          'Animaux bienvenus',
+          'TV 43” + Chromecast',
+          'Arrivée autonome',
+        ],
+        en: [
+          'Sea and garden views',
+          'Shared pool',
+          'Direct beach access',
+          'Air conditioning',
+          '600 Mb WiFi + Ethernet',
+          'Equipped kitchen',
+          'Washing machine',
+          'Private terrace',
+          'Shared parking',
+          'Pets welcome',
+          '43” TV + Chromecast',
+          'Self check-in',
+        ],
+      };
+      let lang = localStorage.getItem('perla-lang') || (navigator.language || 'es').slice(0, 2);
+      if (!T[lang]) lang = 'es';
+      const now = new Date(),
+        seasonYear =
+          now.getMonth() >= 3 && now.getMonth() <= 9
+            ? now.getFullYear()
+            : now.getFullYear() + (now.getMonth() > 9 ? 1 : 0);
+      let date = new Date(seasonYear, 3, 1),
+        blocked = [],
+        selectStart = null,
+        selectEnd = null;
+      function apply(l) {
+        lang = l;
+        localStorage.setItem('perla-lang', l);
+        document.documentElement.lang = l;
+        document.querySelectorAll('[data-t]').forEach((e) => {
+          let v = T[l][e.dataset.t];
+          if (v) e.innerHTML = v;
+        });
+        document.querySelectorAll('[data-amen]').forEach((e) => (e.textContent = A[l][+e.dataset.amen]));
+        document
+          .querySelectorAll('[data-rate-month]')
+          .forEach((e) => (e.textContent = rateNames[l][e.dataset.rateMonth]));
+        document
+          .querySelectorAll('[data-rate-rule]')
+          .forEach(
+            (e) => (e.textContent = T[l][e.dataset.rateRule === 'sunday' ? 'rateSunday' : 'rateShort']),
+          );
+        document
+          .querySelectorAll('[data-lang]')
+          .forEach((e) => e.classList.toggle('active', e.dataset.lang === l));
+        syncGuests();
+        cal();
+      }
+      document
+        .querySelectorAll('[data-lang]')
+        .forEach((b) => b.addEventListener('click', () => apply(b.dataset.lang)));
+      document
+        .querySelector('.menu')
+        ?.addEventListener('click', () => document.querySelector('nav')?.classList.toggle('open'));
+      const loc = { ca: 'ca-ES', es: 'es-ES', fr: 'fr-FR', en: 'en-GB' };
+      const monthRate = { 4: 850, 5: 935, 6: 1100, 7: 1375, 8: 1565, 9: 1210, 10: 935 };
+      const CLEANING_FEE = 80,
+        PET_FEE = 20,
+        VAT_RATE = 0.1,
+        TOURIST_TAX_RATE = 2.5;
+      const guestCount = document.querySelector('#guest-count'),
+        adultCount = document.querySelector('#adult-count'),
+        hasPets = document.querySelector('#has-pets'),
+        petCount = document.querySelector('#pet-count'),
+        petWrap = document.querySelector('#pet-count-wrap');
+      function formatDate(iso) {
+        return new Intl.DateTimeFormat(loc[lang], {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+        }).format(new Date(iso + 'T12:00:00'));
+      }
+      function money(value) {
+        return `${value.toLocaleString(loc[lang], { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+      }
+      function syncGuests() {
+        if (!guestCount || !adultCount) return;
+        const guests = Number(guestCount.value);
+        [...adultCount.options].forEach((o) => {
+          o.disabled = Number(o.value) > guests;
+        });
+        if (Number(adultCount.value) > guests) adultCount.value = String(guests);
+        if (petWrap) petWrap.hidden = hasPets?.value !== '1';
+        showSelection();
+      }
+      [guestCount, adultCount, hasPets, petCount].forEach((e) => e?.addEventListener('change', syncGuests));
+      function showSelection() {
+        const s = document.querySelector('#selection'),
+          q = document.querySelector('#quote'),
+          hidden = document.querySelector('#selected-dates'),
+          price = document.querySelector('#selected-price'),
+          message = document.querySelector('#message');
+        if (!s) return;
+        if (!selectStart || !selectEnd) {
+          if (hidden.value && message.value === message.dataset.suggestion) message.value = '';
+          hidden.value = '';
+          price.value = '';
+          for (const id of ['selected-guests', 'selected-adults', 'selected-pets'])
+            document.getElementById(id).value = '';
+        }
+        if (!selectStart) {
+          s.textContent = T[lang].selectDates || 'Selecciona entrada y salida para consultar el precio';
+          q.hidden = true;
+          return;
+        }
+        if (!selectEnd) {
+          s.textContent =
+            (T[lang].selectExit || 'Ahora selecciona la salida') + ': ' + formatDate(selectStart);
+          q.hidden = true;
+          return;
+        }
+        const a = new Date(selectStart + 'T12:00:00'),
+          b = new Date(selectEnd + 'T12:00:00'),
+          days = Math.round((b - a) / 86400000),
+          summer = a.getMonth() === 6 || a.getMonth() === 7;
+        if (days < 2) {
+          s.textContent = T[lang].minStay || 'La estancia mínima fuera de julio y agosto es de 2 noches.';
+          q.hidden = true;
+          return;
+        }
+        if (summer && (a.getDay() !== 0 || b.getDay() !== 0 || days % 7 !== 0)) {
+          s.textContent = T[lang].sundayOnly || 'En julio y agosto las estancias son de domingo a domingo.';
+          q.hidden = true;
+          return;
+        }
+        if (!summer && days % 7 === 0 && (a.getDay() !== 0 || b.getDay() !== 0)) {
+          s.textContent = T[lang].sundayOnly || 'Las estancias semanales son de domingo a domingo.';
+          q.hidden = true;
+          return;
+        }
+        const guests = Number(guestCount?.value || 2),
+          adults = Math.min(Number(adultCount?.value || 1), guests),
+          pets = hasPets?.value === '1' ? Number(petCount?.value || 1) : 0,
+          rate = monthRate[a.getMonth() + 1],
+          weekly = days % 7 === 0 && a.getDay() === 0 && b.getDay() === 0,
+          units = weekly ? Math.max(1, Math.round(days / 7)) : days / 7,
+          stayGross = rate ? rate * units : 0,
+          cleaning = CLEANING_FEE,
+          petTotal = pets * PET_FEE,
+          vatIncluded = ((stayGross + petTotal) * VAT_RATE) / (1 + VAT_RATE),
+          touristTax = adults * Math.min(days, 7) * TOURIST_TAX_RATE,
+          total = stayGross + petTotal + touristTax,
+          priceLabel = weekly
+            ? T[lang].tablePrice || 'Precio según tabla'
+            : T[lang].estimated || 'Precio orientativo';
+        s.textContent = `${formatDate(selectStart)} → ${formatDate(selectEnd)} · ${days} ${T[lang].nights || 'noches'}`;
+        q.hidden = false;
+        q.innerHTML = `<div class="quote-title"><strong>${priceLabel}</strong><b>${money(total)}</b></div><div class="quote-lines"><p><span>${T[lang].stayConcept}</span><b>${money(Math.max(0, stayGross - cleaning))}</b></p><p><span>${T[lang].cleaningConcept}</span><b>${money(cleaning)}</b></p>${pets ? `<p><span>${T[lang].petsConcept} · ${pets} × ${money(PET_FEE)}</span><b>${money(petTotal)}</b></p>` : ''}<p><span>${T[lang].vatConcept}</span><b>${money(vatIncluded)}</b></p><p><span>${T[lang].touristTaxConcept} · ${adults} × ${Math.min(days, 7)} × ${money(TOURIST_TAX_RATE)}</span><b>${money(touristTax)}</b></p></div><small>${T[lang].quoteNote}</small>`;
+        hidden.value = `${formatDate(selectStart)} → ${formatDate(selectEnd)}`;
+        price.value = money(total);
+        document.querySelector('#selected-guests').value = guests;
+        document.querySelector('#selected-adults').value = adults;
+        document.querySelector('#selected-pets').value = pets;
+        const updateMessage = !message.value || message.value === message.dataset.suggestion;
+        const intro = {
+          es: 'Hola, me interesa reservar La Perla Cambrils. ¿Podéis confirmar la disponibilidad y el precio?',
+          ca: 'Hola, voldria reservar La Perla Cambrils. Em podeu confirmar la disponibilitat i el preu?',
+          fr: 'Bonjour, je souhaite réserver La Perla Cambrils. Pourriez-vous confirmer la disponibilité et le tarif ?',
+          en: 'Hello, I’d like to book La Perla Cambrils. Could you confirm availability and the price?',
+        };
+        const labels = T[lang];
+        message.dataset.suggestion = [
+          intro[lang],
+          s.textContent,
+          [
+            labels.guestsLabel + ' · ' + guests,
+            labels.adultsLabel + ' · ' + adults,
+            labels.petsConcept + ' · ' + pets,
+          ].join(' / '),
+          labels.totalConcept + ' · ' + money(total),
+        ].join('\n');
+        if (updateMessage) message.value = message.dataset.suggestion;
+      }
+      function cal() {
+        let y = date.getFullYear(),
+          m = date.getMonth(),
+          w = document.querySelector('#week'),
+          d = document.querySelector('#days'),
+          h = document.querySelector('#month'),
+          prev = document.querySelector('#prev'),
+          next = document.querySelector('#next');
+        if (!w || !d || !h) return;
+        date = new Date(seasonYear, Math.max(3, Math.min(9, m)), 1);
+        y = date.getFullYear();
+        m = date.getMonth();
+        h.textContent = new Intl.DateTimeFormat(loc[lang], { month: 'long', year: 'numeric' }).format(date);
+        if (prev) prev.disabled = m <= 3;
+        if (next) next.disabled = m >= 9;
+        let labels = {
+          es: ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa', 'Do'],
+          ca: ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'],
+          fr: ['Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa', 'Di'],
+          en: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+        }[lang];
+        w.innerHTML = labels.map((x) => '<span>' + x + '</span>').join('');
+        let first = (new Date(y, m, 1).getDay() + 6) % 7;
+        d.innerHTML = '<span></span>'.repeat(first);
+        let today = new Date();
+        for (let n = 1; n <= new Date(y, m + 1, 0).getDate(); n++) {
+          let iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(n).padStart(2, '0'),
+            past = new Date(y, m, n) < new Date(today.getFullYear(), today.getMonth(), today.getDate()),
+            busy = blocked.includes(iso),
+            selected = !!selectStart && iso >= selectStart && iso <= (selectEnd || selectStart);
+          d.insertAdjacentHTML(
+            'beforeend',
+            `<button ${past || busy ? 'disabled' : ''} data-date="${iso}" aria-pressed="${selected}" class="${past ? 'past' : busy ? 'busy' : selected ? 'selected' : 'available'}">${n}</button>`,
+          );
+        }
+        d.querySelectorAll('button:not(:disabled)').forEach((b) =>
+          b.addEventListener('click', () => {
+            const iso = b.dataset.date;
+            if (!selectStart || selectEnd) {
+              selectStart = iso;
+              selectEnd = null;
+            } else if (new Date(iso + 'T12:00:00') <= new Date(selectStart + 'T12:00:00')) {
+              selectStart = iso;
+              selectEnd = null;
+            } else {
+              const start = new Date(selectStart + 'T12:00:00');
+              const end = new Date(iso + 'T12:00:00'),
+                days = Math.round((end - start) / 86400000),
+                summer = start.getMonth() === 6 || start.getMonth() === 7;
+              if (
+                (summer || days % 7 === 0) &&
+                (start.getDay() !== 0 || end.getDay() !== 0 || (summer && days % 7 !== 0))
+              ) {
+                document.querySelector('#selection').textContent =
+                  T[lang].sundayOnly || 'Las estancias semanales son de domingo a domingo.';
+                return;
+              }
+              selectEnd = iso;
+            }
+            cal();
+          }),
+        );
+        showSelection();
+      }
+      document.querySelector('#prev')?.addEventListener('click', () => {
+        if (date.getMonth() > 3) {
+          date = new Date(date.getFullYear(), date.getMonth() - 1, 1);
+          cal();
+        }
+      });
+      document.querySelector('#next')?.addEventListener('click', () => {
+        if (date.getMonth() < 9) {
+          date = new Date(date.getFullYear(), date.getMonth() + 1, 1);
+          cal();
+        }
+      });
+      apply(lang);
+      document.querySelector('.more')?.addEventListener('click', (e) => {
+        let o = document.body.classList.toggle('show-all');
+        e.currentTarget.textContent = T[lang][o ? 'less' : 'allPhotos'];
+      });
+      const dialog = document.querySelector('dialog'),
+        di = dialog?.querySelector('img'),
+        allPics = [...document.querySelectorAll('.openpic')];
+      let currentPic = 0;
+      function openPic(i) {
+        currentPic = (i + allPics.length) % allPics.length;
+        const b = allPics[currentPic];
+        if (di) {
+          di.src = b.dataset.src;
+          di.alt = b.querySelector('img')?.alt || 'Vista ampliada';
+        }
+        const count = dialog?.querySelector('.lightbox-count');
+        if (count) count.textContent = `${currentPic + 1} / ${allPics.length}`;
+        dialog?.showModal();
+      }
+      allPics.forEach((b, i) => b.addEventListener('click', () => openPic(i)));
+      dialog?.querySelector('.lightbox-close')?.addEventListener('click', () => dialog.close());
+      dialog?.querySelector('.lightbox-prev')?.addEventListener('click', () => openPic(currentPic - 1));
+      dialog?.querySelector('.lightbox-next')?.addEventListener('click', () => openPic(currentPic + 1));
+      dialog?.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') openPic(currentPic - 1);
+        if (e.key === 'ArrowRight') openPic(currentPic + 1);
+        if (e.key === 'Escape') dialog.close();
+      });
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        gsap.utils
+          .toArray('.reveal')
+          .forEach((e) =>
+            gsap.from(e, {
+              y: 38,
+              opacity: 0,
+              duration: 0.8,
+              scrollTrigger: { trigger: e, start: 'top 88%', once: true },
+            }),
+          );
+        gsap
+          .timeline({
+            scrollTrigger: { trigger: '.pool-scene', start: 'top 70%', end: 'center center', scrub: 1 },
+          })
+          .fromTo('.sun', { y: -260 }, { y: 20 })
+          .to('.sun', { y: 190, scale: 0.4, opacity: 0.1 }, 0.7)
+          .fromTo('.splash i', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.02 }, 0.68);
+      }
+    </script></body>
+</html>
