@@ -90,15 +90,7 @@ const amen = [
   ['TV', 'TV 43” + Chromecast'],
   ['↗', 'Llegada autónoma'],
 ];
-const rateRows = [
-  ['abril', '825–880 €', 'short'],
-  ['mayo', '880–990 €', 'short'],
-  ['junio', '990–1.210 €', 'short'],
-  ['julio', '1.265–1.485 €', 'sunday'],
-  ['agosto', '1.540–1.595 €', 'sunday'],
-  ['septiembre', '1.100–1.320 €', 'short'],
-  ['octubre', '880–990 €', 'short'],
-];
+const whatsappUrl = 'https://wa.me/34636473596';
 ---
 
 <!doctype html>
@@ -294,39 +286,21 @@ const rateRows = [
         <div class="reveal">
           <p class="eyebrow coral" data-t="stay">TU ESTANCIA</p><h2 data-t="choose">
             Elige tus días<br />junto al mar.
-          </h2><p data-t="bookBody">
-            Selecciona tus fechas y escríbeme para confirmar disponibilidad y recibir el mejor precio
-            reservando directamente.
-          </p><ul>
-            <li>✓ <span data-t="self">Llegada autónoma</span></li><li>
-              ✓ <span data-t="pets">Se admiten mascotas</span>
-            </li><li>✓ <span data-t="long">Estancias largas</span></li>
-          </ul><div class="direct-callout">
-            <span class="eyebrow" data-t="directTitle">RESERVA DIRECTA</span><strong data-t="directBenefit"
-              >Una atención más personal y un descuento especial por reservar directamente.</strong
-            ><a href="#inquiry" data-t="directCta">Escríbeme y te confirmo disponibilidad y precio</a>
-          </div><div class="rate-card">
-            <div class="rate-title">
-              <span class="eyebrow" data-t="pricesTitle">Tabla de precios 2027</span><span data-t="pricesNote"
-                >Los precios incluyen un 10% de IVA. La limpieza del apartamento, toallas, sábanas, y básicos
-                de limpieza y baño.</span>
-            </div>{
-              rateRows.map(([m, price, rule]) => (
-                <div class="rate-row">
-                  <>
-                    <b data-rate-month={m}>{m}</b>
-                    <strong>{price}</strong>
-                    <span data-rate-rule={rule}>
-                      {rule === 'sunday' ? 'domingo → domingo' : 'Desde dos noches'}
-                    </span>
-                  </>
-                </div>
-              ))
-            }
+          </h2>
+          <p data-t="bookBody">Selecciona la entrada y la salida para ver el total. Te confirmo la disponibilidad por WhatsApp.</p>
+          <ul>
+            <li>✓ <span data-t="self">Llegada autónoma</span></li>
+            <li>✓ <span data-t="pets">Se admiten mascotas</span></li>
+            <li>✓ <span data-t="included">Limpieza, sábanas y toallas incluidas</span></li>
+          </ul>
+          <div class="direct-callout">
+            <span class="eyebrow" data-t="directTitle">RESERVA DIRECTA</span>
+            <strong data-t="directBenefit">10 % de descuento a partir de 5 noches, excepto en junio, julio y agosto.</strong>
+            <a href={whatsappUrl} data-contact target="_blank" rel="noopener noreferrer" data-t="directCta">Consultar por WhatsApp</a>
           </div>
         </div><div class="calendar reveal">
           <div class="cal-head">
-            <button id="prev" aria-label="Mes anterior">←</button><h3 id="month"></h3><button
+            <button id="prev" aria-label="Mes anterior">←</button><h3 id="month" aria-live="polite"></h3><button
               id="next"
               aria-label="Mes siguiente">→</button>
           </div><div class="booking-fields">
@@ -356,69 +330,31 @@ const rateRows = [
             </div><p class="guest-note" id="guest-note" data-t="guestNote">
               Máximo 4 personas. Los menores de 17 años no pagan tasa turística.
             </p>
-          </div><div id="week" class="week"></div><div id="days" class="days"></div><p class="legend">
-            <span><i class="legend-swatch available"></i><i data-t="available">A consultar</i></span><span
-              ><i class="legend-swatch selected"></i><i data-t="selected">Seleccionado</i></span>
-          </p><div class="selection" id="selection" data-t="selectDates">
-            Selecciona entrada y salida para consultar el precio
-          </div><div class="quote" id="quote" hidden></div><small data-t="finalAvailability"
-            >Disponibilidad final confirmada por email</small
-          ><form
-            class="inquiry"
-            id="inquiry"
-            action="https://formsubmit.co/hola@laperlacambrils.com"
-            method="POST"
-          >
-            <input
-              type="hidden"
-              name="_subject"
-              value="Consulta de disponibilidad — La Perla Cambrils"
-            /><input type="hidden" name="_template" value="table" /><input
-              type="hidden"
-              name="_captcha"
-              value="false"
-            /><input
-              type="hidden"
-              name="_next"
-              value={new URL(import.meta.env.BASE_URL + '#reserve', Astro.site).href}
-            /><input type="hidden" name="Fechas seleccionadas" id="selected-dates" /><input
-              type="hidden"
-              name="Precio orientativo"
-              id="selected-price"
-            /><input type="hidden" name="Personas" id="selected-guests" /><input
-              type="hidden"
-              name="Adultos"
-              id="selected-adults"
-            /><input type="hidden" name="Mascotas" id="selected-pets" /><label
-              ><span data-t="yourEmail">Tu email</span><input
-                type="email"
-                name="email"
-                required
-                autocomplete="email"
-                placeholder="nombre@ejemplo.com"
-              /></label
-            ><label
-              ><span data-t="yourPhone">Teléfono</span><input
-                type="tel"
-                name="phone"
-                autocomplete="tel"
-                inputmode="tel"
-                placeholder="+34 600 000 000"
-              /></label
-            ><label
-              ><span data-t="yourMessage">Comentario</span><textarea
-                name="message"
-                id="message"
-                rows="3"
-                placeholder="¿Qué fechas te interesan?"></textarea></label
-            ><button class="btn" type="submit" data-t="sendInquiry">Solicitar disponibilidad</button><p
-              class="form-note"
-              data-t="formNote"
-            >
-              Te responderé personalmente confirmando disponibilidad y precio.
-            </p>
-          </form><a class="airbnb-link" href="#inquiry" data-t="bookAirbnb"
-            >Contactar para confirmar precio</a>
+          </div>
+          <p class="night-note" data-t="nightNote">Precio por noche con limpieza e IVA incluidos.</p>
+          <div id="week" class="week" aria-hidden="true"></div>
+          <div id="days" class="days" role="group" aria-labelledby="month"></div>
+          <p class="legend">
+            <span><i class="legend-swatch available"></i><i data-t="available">A consultar</i></span>
+            <span><i class="legend-swatch selected"></i><i data-t="selected">Seleccionado</i></span>
+          </p>
+          <p class="stay-rule" id="stay-rule" data-t="stayRule">Mínimo 2 noches. En julio y agosto, de domingo a domingo.</p>
+          <div class="selection" id="selection" role="status" data-t="selectDates">Selecciona la entrada y la salida</div>
+          <div class="quote" id="quote" aria-live="polite" hidden></div>
+          <div class="inquiry" id="inquiry">
+            <label>
+              <span data-t="yourMessage">Mensaje opcional</span>
+              <textarea id="message" rows="2" maxlength="800" placeholder="¿Qué te gustaría preguntar?"></textarea>
+            </label>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn whatsapp" data-contact id="whatsapp">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.3 16.8A10 10 0 1 1 7 20.65L2 22z"/>
+                <path fill="currentColor" stroke="none" d="M8.2 6.6c-.45 0-.8.16-1.11.54-.4.45-1.02 1.21-1 2.45.04 1.69 1.58 3.64 2.24 4.37 1.42 1.54 3.57 3.15 6.18 3.5 1.49.21 3-.71 3.28-1.85.11-.48.15-.95-.04-1.12-.29-.26-2.27-1.26-2.61-1.33-.3-.06-.5-.01-.7.26l-.98 1.18c-.18.23-.44.21-.71.1-1.49-.62-2.91-1.87-3.57-3.03-.16-.28-.14-.4.05-.62l.75-.91c.2-.25.2-.44.12-.68L9.02 7c-.16-.38-.34-.4-.82-.4z"/>
+              </svg>
+              <span data-t="sendInquiry">Enviar por WhatsApp</span>
+            </a>
+            <p class="form-note" data-t="formNote">Podrás revisar el mensaje en WhatsApp antes de enviarlo.</p>
+          </div>
         </div><div class="booking-photo reveal">
           <img
             src={import.meta.env.BASE_URL + 'terrassa1.jpg'}
@@ -441,8 +377,7 @@ const rateRows = [
       </div><div>
         <a href="#apartment" data-t="apartment">El apartamento</a><a href="#gallery" data-t="gallery"
           >Galería</a
-        ><a href="#reserve" data-t="book">Reservar</a><a href="#inquiry" data-t="bookAirbnb"
-          >Contacto directo</a>
+        ><a href="#reserve" data-t="book">Reservar</a><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-contact data-t="directCta">Consultar por WhatsApp</a>
       </div>
     </footer>
     <dialog>
@@ -499,37 +434,17 @@ const rateRows = [
           r3: 'Muy bien equipado y con una comunicación excepcional.',
           stay: 'TU ESTANCIA',
           choose: 'Elige tus días<br>junto al mar.',
-          bookBody:
-            'Selecciona tus fechas y escríbeme para confirmar disponibilidad y recibir el mejor precio reservando directamente.',
           self: 'Llegada autónoma',
           pets: 'Se admiten mascotas',
-          long: 'Estancias largas',
           available: 'A consultar',
           occupied: 'Ocupado',
           selected: 'Seleccionado',
-          finalAvailability: 'Disponibilidad final confirmada por email',
-          bookAirbnb: 'Contactar para confirmar precio',
           footer: 'Primera línea de mar. Un apartamento para vivir Cambrils a otro ritmo.',
           registration: 'Registro turístico',
           directTitle: 'RESERVA DIRECTA',
-          directBenefit: 'Una atención más personal y un descuento especial por reservar directamente.',
-          directCta: 'Escríbeme y te confirmo disponibilidad y precio',
-          pricesTitle: 'Tabla de precios 2027',
-          pricesNote:
-            'Los precios incluyen un 10% de IVA. La limpieza del apartamento, toallas, sábanas, y básicos de limpieza y baño.',
-          rateSunday: 'domingo → domingo',
-          rateShort: 'Desde dos noches',
-          selectDates: 'Selecciona entrada y salida para consultar el precio',
-          selectExit: 'Ahora selecciona la salida',
-          estimated: 'Precio orientativo',
-          week: 'semana',
-          weeks: 'semanas',
           nights: 'noches',
-          subject: 'sujeto a confirmación',
           sundayOnly: 'En julio y agosto las estancias son de domingo a domingo.',
           minStay: 'La estancia mínima fuera de julio y agosto es de 2 noches.',
-          toConfirm: 'A confirmar por email',
-          tablePrice: 'Precio según tabla',
         },
         ca: {
           airbnbRating: 'LA NOSTRA VALORACIÓ A AIRBNB:',
@@ -571,37 +486,17 @@ const rateRows = [
           r3: 'Molt ben equipat i amb una comunicació excepcional.',
           stay: 'LA TEVA ESTADA',
           choose: 'Tria els teus dies<br>al costat del mar.',
-          bookBody:
-            'Selecciona les dates i escriu-me per confirmar disponibilitat i rebre el millor preu reservant directament.',
           self: 'Arribada autònoma',
           pets: 'S’admeten mascotes',
-          long: 'Estades llargues',
           available: 'A consultar',
           occupied: 'Ocupat',
           selected: 'Seleccionat',
-          finalAvailability: 'Disponibilitat final confirmada per email',
-          bookAirbnb: 'Contactar per confirmar el preu',
           footer: 'Primera línia de mar. Un apartament per viure Cambrils a un altre ritme.',
           registration: 'Registre turístic',
           directTitle: 'RESERVA DIRECTA',
-          directBenefit: 'Una atenció més personal i un descompte especial per reservar directament.',
-          directCta: 'Escriu-me i et confirmaré disponibilitat i preu',
-          pricesTitle: 'Taula de preus 2027',
-          pricesNote:
-            'Els preus inclouen un 10% d’IVA. La neteja de l’apartament, tovalloles, llençols i bàsics de neteja i bany.',
-          rateSunday: 'diumenge → diumenge',
-          rateShort: 'Des de dues nits',
-          selectDates: 'Selecciona entrada i sortida per consultar el preu',
-          selectExit: 'Ara selecciona la sortida',
-          estimated: 'Preu orientatiu',
-          week: 'setmana',
-          weeks: 'setmanes',
           nights: 'nits',
-          subject: 'subjecte a confirmació',
           sundayOnly: 'Al juliol i l’agost les estades són de diumenge a diumenge.',
           minStay: 'L’estada mínima fora de juliol i agost és de 2 nits.',
-          toConfirm: 'A confirmar per email',
-          tablePrice: 'Preu segons la taula',
         },
         fr: {
           airbnbRating: 'NOTRE NOTE SUR AIRBNB :',
@@ -643,37 +538,17 @@ const rateRows = [
           r3: 'Très bien équipé avec une communication exceptionnelle.',
           stay: 'VOTRE SÉJOUR',
           choose: 'Choisissez vos jours<br>au bord de la mer.',
-          bookBody:
-            'Sélectionnez vos dates et écrivez-moi pour confirmer la disponibilité et recevoir le meilleur prix en réservant directement.',
           self: 'Arrivée autonome',
           pets: 'Animaux acceptés',
-          long: 'Longs séjours',
           available: 'Sur demande',
           occupied: 'Occupé',
           selected: 'Sélectionné',
-          finalAvailability: 'Disponibilité finale confirmée par email',
-          bookAirbnb: 'Contacter pour confirmer le prix',
           footer: 'Front de mer. Un appartement pour vivre Cambrils à un autre rythme.',
           registration: 'Numéro d’enregistrement',
           directTitle: 'RÉSERVATION DIRECTE',
-          directBenefit: 'Un échange plus personnel et une remise spéciale en réservant directement.',
-          directCta: 'Écrivez-moi pour confirmer disponibilité et prix',
-          pricesTitle: 'Tableau des prix 2027',
-          pricesNote:
-            'Les prix incluent 10 % de TVA, le ménage de l’appartement, les serviettes, les draps et les produits essentiels de nettoyage et de salle de bain.',
-          rateSunday: 'dimanche → dimanche',
-          rateShort: 'À partir de deux nuits',
-          selectDates: 'Sélectionnez l’arrivée et le départ pour voir le prix',
-          selectExit: 'Sélectionnez maintenant le départ',
-          estimated: 'Prix indicatif',
-          week: 'semaine',
-          weeks: 'semaines',
           nights: 'nuits',
-          subject: 'sous réserve de confirmation',
           sundayOnly: 'En juillet et août, les séjours vont du dimanche au dimanche.',
           minStay: 'Hors juillet et août, le séjour minimum est de 2 nuits.',
-          toConfirm: 'À confirmer par email',
-          tablePrice: 'Prix selon le tableau',
         },
         en: {
           airbnbRating: 'OUR AIRBNB RATING:',
@@ -715,110 +590,42 @@ const rateRows = [
           r3: 'Very well equipped, with outstanding communication.',
           stay: 'YOUR STAY',
           choose: 'Choose your days<br>by the sea.',
-          bookBody:
-            'Select your dates and contact me to confirm availability and receive the best direct-booking price.',
           self: 'Self check-in',
           pets: 'Pets allowed',
-          long: 'Long stays',
           available: 'On request',
           occupied: 'Booked',
           selected: 'Selected',
-          finalAvailability: 'Final availability confirmed by email',
-          bookAirbnb: 'Contact to confirm the price',
           footer: 'Beachfront. An apartment for experiencing Cambrils at a different pace.',
           registration: 'Tourist registration',
           directTitle: 'DIRECT BOOKING',
-          directBenefit: 'A more personal service and a special discount when you book directly.',
-          directCta: 'Write to me to confirm availability and price',
-          pricesTitle: '2027 price table',
-          pricesNote:
-            'Prices include 10% VAT, apartment cleaning, towels, bed linen and basic cleaning and bathroom supplies.',
-          rateSunday: 'Sunday → Sunday',
-          rateShort: 'From two nights',
-          selectDates: 'Select check-in and check-out to see the price',
-          selectExit: 'Now select your check-out date',
-          estimated: 'Estimated price',
-          week: 'week',
-          weeks: 'weeks',
           nights: 'nights',
-          subject: 'subject to confirmation',
           sundayOnly: 'In July and August, stays run Sunday to Sunday.',
           minStay: 'Outside July and August, the minimum stay is 2 nights.',
-          toConfirm: 'To be confirmed by email',
-          tablePrice: 'Price from the table',
         },
       };
-      const rateNames = {
-        es: {
-          abril: 'abril',
-          mayo: 'mayo',
-          junio: 'junio',
-          julio: 'julio',
-          agosto: 'agosto',
-          septiembre: 'septiembre',
-          octubre: 'octubre',
-        },
-        ca: {
-          abril: 'abril',
-          mayo: 'maig',
-          junio: 'juny',
-          julio: 'juliol',
-          agosto: 'agost',
-          septiembre: 'setembre',
-          octubre: 'octubre',
-        },
-        fr: {
-          abril: 'avril',
-          mayo: 'mai',
-          junio: 'juin',
-          julio: 'juillet',
-          agosto: 'août',
-          septiembre: 'septembre',
-          octubre: 'octobre',
-        },
-        en: {
-          abril: 'April',
-          mayo: 'May',
-          junio: 'June',
-          julio: 'July',
-          agosto: 'August',
-          septiembre: 'September',
-          octubre: 'October',
-        },
-      };
-      const formLabels = {
-        es: {
-          yourEmail: 'Tu email',
-          yourPhone: 'Teléfono',
-          yourMessage: 'Comentario',
-          sendInquiry: 'Solicitar disponibilidad',
-          formNote: 'Te responderé personalmente confirmando disponibilidad y precio.',
-        },
-        ca: {
-          yourEmail: 'El teu email',
-          yourPhone: 'Telèfon',
-          yourMessage: 'Comentari',
-          sendInquiry: 'Sol·licitar disponibilitat',
-          formNote: 'Et respondré personalment confirmant disponibilitat i preu.',
-        },
-        fr: {
-          yourEmail: 'Votre email',
-          yourPhone: 'Téléphone',
-          yourMessage: 'Commentaire',
-          sendInquiry: 'Demander la disponibilité',
-          formNote: 'Je vous répondrai personnellement pour confirmer la disponibilité et le prix.',
-        },
-        en: {
-          yourEmail: 'Your email',
-          yourPhone: 'Phone',
-          yourMessage: 'Comment',
-          sendInquiry: 'Request availability',
-          formNote: 'I will reply personally to confirm availability and price.',
-        },
-      };
-      Object.keys(formLabels).forEach((l) => Object.assign(T[l], formLabels[l]));
       const bookingCopy = {
         es: {
+          bookBody: 'Selecciona la entrada y la salida para ver el total. Te confirmo la disponibilidad por WhatsApp.',
+          included: 'Limpieza, sábanas y toallas incluidas',
+          directBenefit: '10 % de descuento a partir de 5 noches, excepto en junio, julio y agosto.',
+          directCta: 'Consultar por WhatsApp',
+          nightNote: 'Precio por noche con limpieza e IVA incluidos.',
+          stayRule: 'Mínimo 2 noches. Las semanas completas y las estancias de julio y agosto son de domingo a domingo.',
+          weeklyOnly: 'Las semanas completas se reservan de domingo a domingo.',
+          previousMonth: 'Mes anterior',
+          nextMonth: 'Mes siguiente',
+          selectDates: 'Selecciona la entrada y la salida',
+          selectExit: 'Ahora elige la salida',
+          fromDate: 'Entrada',
+          toDate: 'Salida',
+          discount: 'Descuento del 10 %',
+          discountUnit: 'noche',
+          yourMessage: 'Mensaje opcional',
+          placeholder: '¿Qué te gustaría preguntar?',
+          sendInquiry: 'Enviar por WhatsApp',
+          formNote: 'Podrás revisar el mensaje en WhatsApp antes de enviarlo.',
+          intro: 'Hola, me interesa La Perla Cambrils. ¿Podéis confirmarme la disponibilidad y el precio?',
+          quoteNote: 'Limpieza e IVA del 10 % incluidos. El día de salida no se cobra.',
           guestsLabel: 'Personas',
           adultsLabel: 'Adultos',
           petsQuestion: '¿Lleváis mascota?',
@@ -827,18 +634,34 @@ const rateRows = [
           no: 'No',
           guestNote: 'Máximo 4 personas. Los menores de 17 años no pagan tasa turística.',
           stayConcept: 'La estancia',
-          cleaningConcept: 'Limpieza',
           petsConcept: 'Mascotas',
-          vatConcept: 'IVA incluido (10%)',
           touristTaxConcept: 'Tasa turística',
           totalConcept: 'Total estimado',
           bookingPhotoCaption: 'Un desayuno frente al Mediterráneo y todo el día por delante.',
           perNight: 'por noche',
-          perStay: 'por estancia',
-          guestsError: 'El número de adultos no puede superar el total de personas.',
-          quoteNote: 'Precio calculado según la tabla de 2027. Confirmación final por email.',
         },
         ca: {
+          bookBody: 'Tria l’entrada i la sortida per veure el total. Et confirmo la disponibilitat per WhatsApp.',
+          included: 'Neteja, llençols i tovalloles inclosos',
+          directBenefit: '10 % de descompte a partir de 5 nits, excepte al juny, juliol i agost.',
+          directCta: 'Consulta per WhatsApp',
+          nightNote: 'Preu per nit amb neteja i IVA inclosos.',
+          stayRule: 'Mínim 2 nits. Les setmanes completes i les estades de juliol i agost són de diumenge a diumenge.',
+          weeklyOnly: 'Les setmanes completes es reserven de diumenge a diumenge.',
+          previousMonth: 'Mes anterior',
+          nextMonth: 'Mes següent',
+          selectDates: 'Tria l’entrada i la sortida',
+          selectExit: 'Ara tria la sortida',
+          fromDate: 'Entrada',
+          toDate: 'Sortida',
+          discount: 'Descompte del 10 %',
+          discountUnit: 'nit',
+          yourMessage: 'Missatge opcional',
+          placeholder: 'Què voldries preguntar?',
+          sendInquiry: 'Envia per WhatsApp',
+          formNote: 'Podràs revisar el missatge a WhatsApp abans d’enviar-lo.',
+          intro: 'Hola, m’interessa La Perla Cambrils. Em podeu confirmar la disponibilitat i el preu?',
+          quoteNote: 'Neteja i IVA del 10 % inclosos. El dia de sortida no es cobra.',
           guestsLabel: 'Persones',
           adultsLabel: 'Adults',
           petsQuestion: 'Porteu mascota?',
@@ -847,18 +670,34 @@ const rateRows = [
           no: 'No',
           guestNote: 'Màxim 4 persones. Els menors de 17 anys no paguen la taxa turística.',
           stayConcept: 'L’estada',
-          cleaningConcept: 'Neteja',
           petsConcept: 'Mascotes',
-          vatConcept: 'IVA inclòs (10%)',
           touristTaxConcept: 'Taxa turística',
           totalConcept: 'Total estimat',
           bookingPhotoCaption: 'Un esmorzar davant del Mediterrani i tot el dia per davant.',
           perNight: 'per nit',
-          perStay: 'per estada',
-          guestsError: 'El nombre d’adults no pot superar el total de persones.',
-          quoteNote: 'Preu calculat segons la taula de 2027. Confirmació final per email.',
         },
         fr: {
+          bookBody: 'Choisissez vos dates d’arrivée et de départ pour voir le total. Je vous confirmerai la disponibilité sur WhatsApp.',
+          included: 'Ménage, draps et serviettes inclus',
+          directBenefit: '10 % de réduction dès 5 nuits, sauf en juin, juillet et août.',
+          directCta: 'Contacter sur WhatsApp',
+          nightNote: 'Prix par nuit, ménage et TVA inclus.',
+          stayRule: '2 nuits minimum. Les semaines entières et les séjours en juillet et août vont du dimanche au dimanche.',
+          weeklyOnly: 'Les semaines entières se réservent du dimanche au dimanche.',
+          previousMonth: 'Mois précédent',
+          nextMonth: 'Mois suivant',
+          selectDates: 'Choisissez l’arrivée et le départ',
+          selectExit: 'Choisissez le départ',
+          fromDate: 'Arrivée',
+          toDate: 'Départ',
+          discount: 'Réduction de 10 %',
+          discountUnit: 'nuit',
+          yourMessage: 'Message facultatif',
+          placeholder: 'Que souhaitez-vous savoir ?',
+          sendInquiry: 'Envoyer sur WhatsApp',
+          formNote: 'Vous pourrez vérifier le message sur WhatsApp avant de l’envoyer.',
+          intro: 'Bonjour, je souhaite réserver La Perla Cambrils. Pourriez-vous confirmer la disponibilité et le tarif ?',
+          quoteNote: 'Ménage et TVA de 10 % inclus. Le jour du départ n’est pas facturé.',
           guestsLabel: 'Voyageurs',
           adultsLabel: 'Adultes',
           petsQuestion: 'Voyagez-vous avec un animal ?',
@@ -867,18 +706,34 @@ const rateRows = [
           no: 'Non',
           guestNote: 'Maximum 4 personnes. Les moins de 17 ans ne paient pas la taxe touristique.',
           stayConcept: 'Le séjour',
-          cleaningConcept: 'Ménage',
           petsConcept: 'Animaux',
-          vatConcept: 'TVA incluse (10 %)',
           touristTaxConcept: 'Taxe touristique',
           totalConcept: 'Total estimé',
           bookingPhotoCaption: 'Un petit déjeuner face à la Méditerranée et toute la journée devant vous.',
           perNight: 'par nuit',
-          perStay: 'par séjour',
-          guestsError: 'Le nombre d’adultes ne peut pas dépasser le nombre de voyageurs.',
-          quoteNote: 'Prix calculé selon le tableau 2027. Confirmation finale par email.',
         },
         en: {
+          bookBody: 'Choose your check-in and check-out dates to see the total. I’ll confirm availability on WhatsApp.',
+          included: 'Cleaning, bed linen and towels included',
+          directBenefit: '10% off stays of 5 nights or more, except in June, July and August.',
+          directCta: 'Contact us on WhatsApp',
+          nightNote: 'Price per night including cleaning and VAT.',
+          stayRule: 'Minimum 2 nights. Whole weeks and stays in July and August run Sunday to Sunday.',
+          weeklyOnly: 'Whole weeks run Sunday to Sunday.',
+          previousMonth: 'Previous month',
+          nextMonth: 'Next month',
+          selectDates: 'Select check-in and check-out',
+          selectExit: 'Now choose check-out',
+          fromDate: 'Check-in',
+          toDate: 'Check-out',
+          discount: '10% discount',
+          discountUnit: 'night',
+          yourMessage: 'Optional message',
+          placeholder: 'What would you like to ask?',
+          sendInquiry: 'Send via WhatsApp',
+          formNote: 'You can review the message on WhatsApp before sending it.',
+          intro: 'Hello, I’m interested in La Perla Cambrils. Could you confirm availability and the price?',
+          quoteNote: 'Cleaning and 10% VAT included. There’s no charge for the day of departure.',
           guestsLabel: 'Guests',
           adultsLabel: 'Adults',
           petsQuestion: 'Are you bringing a pet?',
@@ -887,16 +742,11 @@ const rateRows = [
           no: 'No',
           guestNote: 'Maximum 4 guests. Children under 17 do not pay tourist tax.',
           stayConcept: 'Stay',
-          cleaningConcept: 'Cleaning',
           petsConcept: 'Pets',
-          vatConcept: 'VAT included (10%)',
           touristTaxConcept: 'Tourist tax',
           totalConcept: 'Estimated total',
           bookingPhotoCaption: 'Breakfast facing the Mediterranean, with the whole day ahead.',
           perNight: 'per night',
-          perStay: 'per stay',
-          guestsError: 'Adults cannot exceed the total number of guests.',
-          quoteNote: 'Price calculated from the 2027 table. Final confirmation by email.',
         },
       };
       Object.keys(bookingCopy).forEach((l) => Object.assign(T[l], bookingCopy[l]));
@@ -965,7 +815,7 @@ const rateRows = [
           now.getMonth() >= 3 && now.getMonth() <= 9
             ? now.getFullYear()
             : now.getFullYear() + (now.getMonth() > 9 ? 1 : 0);
-      let date = new Date(seasonYear, 3, 1),
+      let date = new Date(seasonYear, seasonYear === now.getFullYear() ? Math.max(3, now.getMonth()) : 3, 1),
         blocked = [],
         selectStart = null,
         selectEnd = null;
@@ -978,18 +828,12 @@ const rateRows = [
           if (v) e.innerHTML = v;
         });
         document.querySelectorAll('[data-amen]').forEach((e) => (e.textContent = A[l][+e.dataset.amen]));
-        document
-          .querySelectorAll('[data-rate-month]')
-          .forEach((e) => (e.textContent = rateNames[l][e.dataset.rateMonth]));
-        document
-          .querySelectorAll('[data-rate-rule]')
-          .forEach(
-            (e) => (e.textContent = T[l][e.dataset.rateRule === 'sunday' ? 'rateSunday' : 'rateShort']),
-          );
+        message.placeholder = T[l].placeholder;
+        document.getElementById('prev').setAttribute('aria-label', T[l].previousMonth);
+        document.getElementById('next').setAttribute('aria-label', T[l].nextMonth);
         document
           .querySelectorAll('[data-lang]')
           .forEach((e) => e.classList.toggle('active', e.dataset.lang === l));
-        syncGuests();
         cal();
       }
       document
@@ -999,16 +843,19 @@ const rateRows = [
         .querySelector('.menu')
         ?.addEventListener('click', () => document.querySelector('nav')?.classList.toggle('open'));
       const loc = { ca: 'ca-ES', es: 'es-ES', fr: 'fr-FR', en: 'en-GB' };
-      const monthRate = { 4: 850, 5: 935, 6: 1100, 7: 1375, 8: 1565, 9: 1210, 10: 935 };
-      const CLEANING_FEE = 80,
-        PET_FEE = 20,
-        VAT_RATE = 0.1,
-        TOURIST_TAX_RATE = 2.5;
+      // Importes en céntimos. La limpieza y el IVA forman parte del alojamiento.
+      const nightlyCents = { 4: 12143, 5: 13357, 6: 15714, 7: 19643, 8: 22357, 9: 17286, 10: 13357 };
+      const petCents = 2000, touristTaxCents = 250, taxNightLimit = 7;
       const guestCount = document.querySelector('#guest-count'),
         adultCount = document.querySelector('#adult-count'),
         hasPets = document.querySelector('#has-pets'),
         petCount = document.querySelector('#pet-count'),
-        petWrap = document.querySelector('#pet-count-wrap');
+        petWrap = document.querySelector('#pet-count-wrap'),
+        message = document.querySelector('#message'),
+        contacts = document.querySelectorAll('[data-contact]'),
+        whatsapp = document.querySelector('#whatsapp').href,
+        selection = document.querySelector('#selection'),
+        quote = document.querySelector('#quote');
       function formatDate(iso) {
         return new Intl.DateTimeFormat(loc[lang], {
           day: '2-digit',
@@ -1016,106 +863,92 @@ const rateRows = [
           year: 'numeric',
         }).format(new Date(iso + 'T12:00:00'));
       }
-      function money(value) {
-        return `${value.toLocaleString(loc[lang], { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+      function money(cents) {
+        return (cents / 100).toLocaleString(loc[lang], {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
       }
+
+      // Los días en UTC permiten recorrer noches completas incluso al cambiar la hora.
+      function priceStay(start, end, adults, pets) {
+        const first = Date.parse(start), last = Date.parse(end);
+        const night = 86400000, nights = (last - first) / night;
+        const summer = [6, 7].includes(new Date(first).getUTCMonth());
+        if (nights < 2) return { error: 'minStay' };
+        if ((summer || nights % 7 === 0) &&
+            (new Date(first).getUTCDay() !== 0 || new Date(last).getUTCDay() !== 0)) {
+          return { error: summer ? 'sundayOnly' : 'weeklyOnly' };
+        }
+        let stay = 0, eligibleCents = 0, discountedNights = 0;
+        for (let t = first; t < last; t += night) {
+          const month = new Date(t).getUTCMonth() + 1;
+          const price = nightlyCents[month];
+          stay += price;
+          if (nights >= 5 && (month < 6 || month > 8)) {
+            eligibleCents += price;
+            discountedNights++;
+          }
+        }
+        const discount = Math.round(eligibleCents / 10);
+        const petTotal = pets * petCents;
+        const taxedNights = Math.min(nights, taxNightLimit);
+        const tax = adults * taxedNights * touristTaxCents;
+        const total = stay - discount + petTotal + tax;
+        return { nights, stay, discountedNights, discount, petTotal, taxedNights, tax, total };
+      }
+
       function syncGuests() {
-        if (!guestCount || !adultCount) return;
         const guests = Number(guestCount.value);
-        [...adultCount.options].forEach((o) => {
-          o.disabled = Number(o.value) > guests;
-        });
+        for (const option of adultCount.options) option.disabled = Number(option.value) > guests;
         if (Number(adultCount.value) > guests) adultCount.value = String(guests);
-        if (petWrap) petWrap.hidden = hasPets?.value !== '1';
+        petWrap.hidden = hasPets.value !== '1';
         showSelection();
       }
-      [guestCount, adultCount, hasPets, petCount].forEach((e) => e?.addEventListener('change', syncGuests));
+      [guestCount, adultCount, hasPets, petCount].forEach((el) => el.addEventListener('change', syncGuests));
+      message.addEventListener('input', updateContact);
+      let inquiryLines = [];
+      function updateContact() {
+        const text = [T[lang].intro, ...inquiryLines, message.value.trim()].filter(Boolean).join('\n');
+        const href = whatsapp + '?text=' + encodeURIComponent(text);
+        contacts.forEach((link) => { link.href = href; });
+      }
       function showSelection() {
-        const s = document.querySelector('#selection'),
-          q = document.querySelector('#quote'),
-          hidden = document.querySelector('#selected-dates'),
-          price = document.querySelector('#selected-price'),
-          message = document.querySelector('#message');
-        if (!s) return;
-        if (!selectStart || !selectEnd) {
-          if (hidden.value && message.value === message.dataset.suggestion) message.value = '';
-          hidden.value = '';
-          price.value = '';
-          for (const id of ['selected-guests', 'selected-adults', 'selected-pets'])
-            document.getElementById(id).value = '';
-        }
+        const l = T[lang];
+        const guests = Number(guestCount.value);
+        const adults = Math.min(Number(adultCount.value), guests);
+        const pets = hasPets.value === '1' ? Number(petCount.value) : 0;
+        const party = [l.guestsLabel + ' · ' + guests, l.adultsLabel + ' · ' + adults, l.petsConcept + ' · ' + pets].join(' / ');
+        inquiryLines = [];
+        quote.hidden = true;
+        quote.replaceChildren();
         if (!selectStart) {
-          s.textContent = T[lang].selectDates || 'Selecciona entrada y salida para consultar el precio';
-          q.hidden = true;
-          return;
+          selection.textContent = l.selectDates;
+        } else if (!selectEnd) {
+          selection.textContent = l.fromDate + ' · ' + formatDate(selectStart) + ' · ' + l.selectExit;
+          inquiryLines.push(l.fromDate + ' · ' + formatDate(selectStart), party);
+        } else {
+          const result = priceStay(selectStart, selectEnd, adults, pets);
+          if (result.error) {
+            selection.textContent = l[result.error];
+          } else {
+            const { nights, stay, discountedNights, discount, petTotal, taxedNights, tax, total } = result;
+            const dates = formatDate(selectStart) + ' → ' + formatDate(selectEnd) + ' · ' + nights + ' ' + l.nights;
+            const discountLabel = l.discount + ' · ' + discountedNights + ' ' + (discountedNights === 1 ? l.discountUnit : l.nights);
+            selection.textContent = dates;
+            quote.hidden = false;
+            quote.innerHTML = `
+              <div class="quote-title"><strong>${l.totalConcept}</strong><b>${money(total)}</b></div>
+              <div class="quote-lines">
+                <p><span>${l.stayConcept} · ${nights} ${l.nights}</span><b>${money(stay)}</b></p>
+                ${discount ? `<p class="discount-line"><span>${discountLabel}</span><b>−${money(discount)}</b></p>` : ''}
+                ${pets ? `<p><span>${l.petsConcept} · ${pets} × ${money(petCents)}</span><b>${money(petTotal)}</b></p>` : ''}
+                <p><span>${l.touristTaxConcept} · ${adults} × ${taxedNights} × ${money(touristTaxCents)}</span><b>${money(tax)}</b></p>
+              </div>
+              <small>${l.quoteNote}</small>`;
+            inquiryLines.push(dates, party);
+            if (discount) inquiryLines.push(discountLabel + ' · −' + money(discount));
+            inquiryLines.push(l.totalConcept + ' · ' + money(total));
+          }
         }
-        if (!selectEnd) {
-          s.textContent =
-            (T[lang].selectExit || 'Ahora selecciona la salida') + ': ' + formatDate(selectStart);
-          q.hidden = true;
-          return;
-        }
-        const a = new Date(selectStart + 'T12:00:00'),
-          b = new Date(selectEnd + 'T12:00:00'),
-          days = Math.round((b - a) / 86400000),
-          summer = a.getMonth() === 6 || a.getMonth() === 7;
-        if (days < 2) {
-          s.textContent = T[lang].minStay || 'La estancia mínima fuera de julio y agosto es de 2 noches.';
-          q.hidden = true;
-          return;
-        }
-        if (summer && (a.getDay() !== 0 || b.getDay() !== 0 || days % 7 !== 0)) {
-          s.textContent = T[lang].sundayOnly || 'En julio y agosto las estancias son de domingo a domingo.';
-          q.hidden = true;
-          return;
-        }
-        if (!summer && days % 7 === 0 && (a.getDay() !== 0 || b.getDay() !== 0)) {
-          s.textContent = T[lang].sundayOnly || 'Las estancias semanales son de domingo a domingo.';
-          q.hidden = true;
-          return;
-        }
-        const guests = Number(guestCount?.value || 2),
-          adults = Math.min(Number(adultCount?.value || 1), guests),
-          pets = hasPets?.value === '1' ? Number(petCount?.value || 1) : 0,
-          rate = monthRate[a.getMonth() + 1],
-          weekly = days % 7 === 0 && a.getDay() === 0 && b.getDay() === 0,
-          units = weekly ? Math.max(1, Math.round(days / 7)) : days / 7,
-          stayGross = rate ? rate * units : 0,
-          cleaning = CLEANING_FEE,
-          petTotal = pets * PET_FEE,
-          vatIncluded = ((stayGross + petTotal) * VAT_RATE) / (1 + VAT_RATE),
-          touristTax = adults * Math.min(days, 7) * TOURIST_TAX_RATE,
-          total = stayGross + petTotal + touristTax,
-          priceLabel = weekly
-            ? T[lang].tablePrice || 'Precio según tabla'
-            : T[lang].estimated || 'Precio orientativo';
-        s.textContent = `${formatDate(selectStart)} → ${formatDate(selectEnd)} · ${days} ${T[lang].nights || 'noches'}`;
-        q.hidden = false;
-        q.innerHTML = `<div class="quote-title"><strong>${priceLabel}</strong><b>${money(total)}</b></div><div class="quote-lines"><p><span>${T[lang].stayConcept}</span><b>${money(Math.max(0, stayGross - cleaning))}</b></p><p><span>${T[lang].cleaningConcept}</span><b>${money(cleaning)}</b></p>${pets ? `<p><span>${T[lang].petsConcept} · ${pets} × ${money(PET_FEE)}</span><b>${money(petTotal)}</b></p>` : ''}<p><span>${T[lang].vatConcept}</span><b>${money(vatIncluded)}</b></p><p><span>${T[lang].touristTaxConcept} · ${adults} × ${Math.min(days, 7)} × ${money(TOURIST_TAX_RATE)}</span><b>${money(touristTax)}</b></p></div><small>${T[lang].quoteNote}</small>`;
-        hidden.value = `${formatDate(selectStart)} → ${formatDate(selectEnd)}`;
-        price.value = money(total);
-        document.querySelector('#selected-guests').value = guests;
-        document.querySelector('#selected-adults').value = adults;
-        document.querySelector('#selected-pets').value = pets;
-        const updateMessage = !message.value || message.value === message.dataset.suggestion;
-        const intro = {
-          es: 'Hola, me interesa reservar La Perla Cambrils. ¿Podéis confirmar la disponibilidad y el precio?',
-          ca: 'Hola, voldria reservar La Perla Cambrils. Em podeu confirmar la disponibilitat i el preu?',
-          fr: 'Bonjour, je souhaite réserver La Perla Cambrils. Pourriez-vous confirmer la disponibilité et le tarif ?',
-          en: 'Hello, I’d like to book La Perla Cambrils. Could you confirm availability and the price?',
-        };
-        const labels = T[lang];
-        message.dataset.suggestion = [
-          intro[lang],
-          s.textContent,
-          [
-            labels.guestsLabel + ' · ' + guests,
-            labels.adultsLabel + ' · ' + adults,
-            labels.petsConcept + ' · ' + pets,
-          ].join(' / '),
-          labels.totalConcept + ' · ' + money(total),
-        ].join('\n');
-        if (updateMessage) message.value = message.dataset.suggestion;
+        updateContact();
       }
       function cal() {
         let y = date.getFullYear(),
@@ -1147,36 +980,33 @@ const rateRows = [
             past = new Date(y, m, n) < new Date(today.getFullYear(), today.getMonth(), today.getDate()),
             busy = blocked.includes(iso),
             selected = !!selectStart && iso >= selectStart && iso <= (selectEnd || selectStart);
+          const edge = iso === selectStart || iso === selectEnd;
+          const price = money(nightlyCents[m + 1]);
+          const label = [formatDate(iso), price + ' ' + T[lang].perNight, busy ? T[lang].occupied : '', edge ? (iso === selectStart ? T[lang].fromDate : T[lang].toDate) : ''].filter(Boolean).join(', ');
+          const status = past ? 'past' : busy ? 'busy' : selected ? 'selected' : 'available';
           d.insertAdjacentHTML(
             'beforeend',
-            `<button ${past || busy ? 'disabled' : ''} data-date="${iso}" aria-pressed="${selected}" class="${past ? 'past' : busy ? 'busy' : selected ? 'selected' : 'available'}">${n}</button>`,
+            `<button type="button" ${past || busy ? 'disabled' : ''} data-date="${iso}" aria-pressed="${selected}" aria-label="${label}" class="${status}${edge ? ' range-edge' : ''}">
+              <span class="day-number">${n}</span><span class="night-price">${price}</span>
+            </button>`,
           );
         }
         d.querySelectorAll('button:not(:disabled)').forEach((b) =>
           b.addEventListener('click', () => {
             const iso = b.dataset.date;
-            if (!selectStart || selectEnd) {
-              selectStart = iso;
-              selectEnd = null;
-            } else if (new Date(iso + 'T12:00:00') <= new Date(selectStart + 'T12:00:00')) {
+            if (!selectStart || selectEnd || iso <= selectStart) {
               selectStart = iso;
               selectEnd = null;
             } else {
-              const start = new Date(selectStart + 'T12:00:00');
-              const end = new Date(iso + 'T12:00:00'),
-                days = Math.round((end - start) / 86400000),
-                summer = start.getMonth() === 6 || start.getMonth() === 7;
-              if (
-                (summer || days % 7 === 0) &&
-                (start.getDay() !== 0 || end.getDay() !== 0 || (summer && days % 7 !== 0))
-              ) {
-                document.querySelector('#selection').textContent =
-                  T[lang].sundayOnly || 'Las estancias semanales son de domingo a domingo.';
+              const result = priceStay(selectStart, iso, 0, 0);
+              if (result.error) {
+                selection.textContent = T[lang][result.error];
                 return;
               }
               selectEnd = iso;
             }
             cal();
+            d.querySelector(`[data-date="${iso}"]`)?.focus({ preventScroll: true });
           }),
         );
         showSelection();
@@ -1193,6 +1023,7 @@ const rateRows = [
           cal();
         }
       });
+      syncGuests();
       apply(lang);
       document.querySelector('.more')?.addEventListener('click', (e) => {
         let o = document.body.classList.toggle('show-all');
