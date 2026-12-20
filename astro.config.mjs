@@ -1,9 +1,11 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
-// GitHub Pages proporciona el origen y la ruta de cada despliegue.
+// Pages puede anunciar HTTP mientras se activa HTTPS en un dominio nuevo.
+const origin = process.env.PAGES_SITE || 'https://www.laperlacambrils.com';
+
 export default defineConfig({
-  site: process.env.PAGES_SITE || 'https://www.laperlacambrils.com',
+  site: origin.replace(/^http:/, 'https:'),
   base: process.env.PAGES_BASE || '/',
   trailingSlash: 'always',
   publicDir: 'images',
