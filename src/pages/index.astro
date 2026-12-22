@@ -91,6 +91,7 @@ const amen = [
   ['↗', 'Llegada autónoma'],
 ];
 const whatsappUrl = 'https://wa.me/34636473596';
+const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English' };
 ---
 
 <!doctype html>
@@ -112,15 +113,30 @@ const whatsappUrl = 'https://wa.me/34636473596';
   >
   <body>
     <header>
-      <a class="brand" href="#top"><b>La Perla</b><small>CAMBRILS · MEDITERRANI</small></a><button
-        class="menu"
-        aria-label="Menú">☰</button
-      ><nav>
-        <a href="#reserve" data-t="book">Reservar</a><a href="#gallery" data-t="gallery">Galería</a><a
-          href="#apartment"
-          data-t="apartment">El apartamento</a>
-      </nav><div class="langs">
-        {['ca', 'es', 'fr', 'en'].map((l) => <button data-lang={l}>{l.toUpperCase()}</button>)}
+      <a class="brand" href="#top"><b>La Perla</b><small>CAMBRILS · MEDITERRANI</small></a>
+      <button class="menu" type="button" aria-label="Menú" aria-expanded="false" aria-controls="main-nav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M2 5h20M2 12h20M2 19h20" />
+          <path d="M4 4l16 16M20 4L4 20" />
+        </svg>
+      </button>
+      <nav id="main-nav">
+        <a href="#reserve" data-t="book">Reservar</a>
+        <a href="#gallery" data-t="gallery">Galería</a>
+        <a href="#apartment" data-t="apartment">El apartamento</a>
+      </nav>
+      <div class="langs">
+        <button class="lang-toggle" type="button" aria-expanded="false" aria-controls="lang-options" title="Cambiar idioma">
+          <span>ES</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 5.5 8 10.5 13 5.5" />
+          </svg>
+        </button>
+        <div id="lang-options" hidden>
+          {Object.entries(languages).map(([code, name]) => (
+            <button type="button" lang={code} data-lang={code} hidden={code === 'es'}>{name}</button>
+          ))}
+        </div>
       </div>
     </header>
     <main id="top">
@@ -395,6 +411,8 @@ const whatsappUrl = 'https://wa.me/34636473596';
       gsap.registerPlugin(ScrollTrigger);
       const T = {
         es: {
+          changeLanguage: 'Cambiar idioma',
+          menu: 'Menú',
           airbnbRating: 'NUESTRA VALORACIÓN EN AIRBNB:',
           book: 'Reservar',
           gallery: 'Galería',
@@ -447,6 +465,8 @@ const whatsappUrl = 'https://wa.me/34636473596';
           minStay: 'La estancia mínima fuera de julio y agosto es de 2 noches.',
         },
         ca: {
+          changeLanguage: 'Canvia l’idioma',
+          menu: 'Menú',
           airbnbRating: 'LA NOSTRA VALORACIÓ A AIRBNB:',
           book: 'Reservar',
           gallery: 'Galeria',
@@ -499,6 +519,8 @@ const whatsappUrl = 'https://wa.me/34636473596';
           minStay: 'L’estada mínima fora de juliol i agost és de 2 nits.',
         },
         fr: {
+          changeLanguage: 'Changer de langue',
+          menu: 'Menu',
           airbnbRating: 'NOTRE NOTE SUR AIRBNB :',
           book: 'Réserver',
           gallery: 'Galerie',
@@ -551,6 +573,8 @@ const whatsappUrl = 'https://wa.me/34636473596';
           minStay: 'Hors juillet et août, le séjour minimum est de 2 nuits.',
         },
         en: {
+          changeLanguage: 'Change language',
+          menu: 'Menu',
           airbnbRating: 'OUR AIRBNB RATING:',
           book: 'Book',
           gallery: 'Gallery',
@@ -819,6 +843,12 @@ const whatsappUrl = 'https://wa.me/34636473596';
         blocked = [],
         selectStart = null,
         selectEnd = null;
+      const menuButton = document.querySelector('.menu');
+      const nav = document.getElementById('main-nav');
+      const langButton = document.querySelector('.lang-toggle');
+      const langOptions = document.getElementById('lang-options');
+      const languages = langOptions.querySelectorAll('[data-lang]');
+
       function apply(l) {
         lang = l;
         localStorage.setItem('perla-lang', l);
@@ -831,17 +861,56 @@ const whatsappUrl = 'https://wa.me/34636473596';
         message.placeholder = T[l].placeholder;
         document.getElementById('prev').setAttribute('aria-label', T[l].previousMonth);
         document.getElementById('next').setAttribute('aria-label', T[l].nextMonth);
-        document
-          .querySelectorAll('[data-lang]')
-          .forEach((e) => e.classList.toggle('active', e.dataset.lang === l));
+        menuButton.setAttribute('aria-label', T[l].menu);
+        langButton.title = T[l].changeLanguage;
+        langButton.querySelector('span').textContent = l.toUpperCase();
+        languages.forEach((option) => (option.hidden = option.dataset.lang === l));
         cal();
       }
-      document
-        .querySelectorAll('[data-lang]')
-        .forEach((b) => b.addEventListener('click', () => apply(b.dataset.lang)));
-      document
-        .querySelector('.menu')
-        ?.addEventListener('click', () => document.querySelector('nav')?.classList.toggle('open'));
+
+      // Solo un desplegable de la cabecera puede estar abierto.
+      let openButton = null;
+      function showPanel(button = null) {
+        openButton = button;
+        menuButton.setAttribute('aria-expanded', String(button === menuButton));
+        langButton.setAttribute('aria-expanded', String(button === langButton));
+        nav.classList.toggle('open', button === menuButton);
+        langOptions.hidden = button !== langButton;
+      }
+      [langButton, menuButton].forEach((button) => {
+        button.addEventListener('click', () => showPanel(openButton === button ? null : button));
+      });
+      languages.forEach((option) => {
+        option.addEventListener('click', () => {
+          apply(option.dataset.lang);
+          showPanel();
+          langButton.focus({ preventScroll: true });
+        });
+      });
+      document.addEventListener('click', (event) => {
+        if (openButton && !openButton.contains(event.target)) showPanel();
+      });
+      document.addEventListener('focusin', (event) => {
+        if (!openButton || openButton.contains(event.target)) return;
+        const panel = openButton === langButton ? langOptions : nav;
+        if (!panel.contains(event.target)) showPanel();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (openButton && event.key === 'Escape') {
+          openButton.focus({ preventScroll: true });
+          showPanel();
+        }
+      });
+      document.querySelector('.langs').addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        showPanel(langButton);
+        const options = [...languages].filter((option) => !option.hidden);
+        const index = options.indexOf(event.target);
+        const next = event.key === 'ArrowDown' ? index + 1 : (index < 0 ? -1 : index - 1);
+        options[(next + options.length) % options.length].focus({ preventScroll: true });
+      });
+      matchMedia('(max-width: 850px)').addEventListener('change', () => showPanel());
       const loc = { ca: 'ca-ES', es: 'es-ES', fr: 'fr-FR', en: 'en-GB' };
       // Importes en céntimos. La limpieza y el IVA forman parte del alojamiento.
       const nightlyCents = { 4: 12143, 5: 13357, 6: 15714, 7: 19643, 8: 22357, 9: 17286, 10: 13357 };
