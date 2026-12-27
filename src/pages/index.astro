@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import floorPlan from '../styles/plano.svg?raw';
 const ids = [
   '6d5ba1cd-f83d-4dc3-bcaf-efe85983d964.jpeg',
   '18c70892-a6cb-417a-94f5-47a25f58104a.jpeg',
@@ -65,7 +66,7 @@ const enc = new Set([
   '51db27f9-4c0b-4574-8ac2-f96af9fca623.jpeg',
   'c76c34b6-0430-4b45-8616-714cf19041e9.jpeg',
 ]);
-const pic = (n) =>
+const pic = (n, width = 960) =>
   'https://a0.muscache.com/im/pictures/' +
   (direct.has(n)
     ? n
@@ -74,21 +75,221 @@ const pic = (n) =>
       : enc.has(n)
         ? 'hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDQxNjEyNjc%3D/original/' + n
         : 'hosting/Hosting-44161267/original/' + n) +
-  '?im_w=960';
+  '?im_w=' + width;
 const pools = [3, 5, 6, 7, 39, 2, 40, 41];
-const amen = [
-  ['≋', 'Vistas al mar y jardín'],
-  ['≈', 'Piscina comunitaria'],
-  ['◉', 'Acceso directo a la playa'],
-  ['❄', 'Aire acondicionado'],
-  ['⌁', 'WiFi 600 Mb + Ethernet'],
-  ['▣', 'Cocina equipada'],
-  ['♨', 'Lavadora'],
-  ['⌂', 'Terraza privada'],
-  ['P', 'Parking comunitario'],
-  ['◇', 'Mascotas bienvenidas'],
-  ['TV', 'TV 43” + Chromecast'],
-  ['↗', 'Llegada autónoma'],
+const amen=[['key','Llegada autónoma'],['safe','Caja de seguridad para llaves'],['sea','Vistas al mar y jardín'],['pool','Piscina comunitaria'],['beach','Acceso directo a la playa'],['aircon','Aire acondicionado'],['wifi','WiFi 600 Mb + Ethernet'],['kitchen','Cocina equipada'],['washer','Lavadora'],['balcony','Terraza privada'],['parking','Parking comunitario'],['pets','Mascotas bienvenidas'],['tv','TV 43” + Chromecast']];
+const amenIcon=(name)=>({
+ key:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="m15 15 11 11m-5-5 3-3m-6-2 3-3"/></svg>',
+ safe:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="3"/><rect x="10" y="10" width="12" height="12" rx="2"/><circle cx="16" cy="16" r="2"/></svg>',
+ sea:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v22H5z"/><path d="M6 20c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M6 24c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg>',
+ pool:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h22M8 12v8m16-8v8M5 22c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M6 26c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>',
+ beach:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7v17M9 25h14M5 23c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M7 11c5-5 13-5 18 0-5 1-13 1-18 0Z"/></svg>',
+ aircon:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M7.5 9l17 14M24.5 9l-17 14M10 4l6 6 6-6M10 28l6-6 6 6M4 13l8 3-2 8M28 13l-8 3 2 8"/></svg>',
+ wifi:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12c7-6 17-6 24 0M8 17c5-4 11-4 16 0M12 22c2.5-2 5.5-2 8 0M16 27h.01"/></svg>',
+ kitchen:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4v24M5 4v8c0 2 6 2 6 0V4M19 4v24M19 4c5 2 5 7 0 9"/></svg>',
+ washer:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="2"/><circle cx="16" cy="17" r="6"/><path d="M9 8h2m4 0h8"/></svg>',
+ balcony:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27h20M8 27V10h16v17M5 10h22M11 14v13m5-13v13m5-13v13"/></svg>',
+ parking:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m6 22 2-8h16l2 8M5 22h22v5H5zM9 14l2-4h10l2 4M9 25h.01m14-.01h.01"/></svg>',
+ pets:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 25c-5 0-8-2-8-5 0-3 3-5 8-5s8 2 8 5c0 3-3 5-8 5Z"/><circle cx="8" cy="10" r="3"/><circle cx="15" cy="7" r="3"/><circle cx="22" cy="10" r="3"/></svg>',
+ tv:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="17" rx="2"/><path d="M12 28h8m-4-5v5"/></svg>'
+}[name]||'');
+
+const airbnbUrl = 'https://www.airbnb.es/rooms/44161267';
+const rooms = [
+  ['terrace', 0, 'Terraza'], ['living', 9, 'Salón'], ['kitchen', 14, 'Cocina'],
+  ['dining', 16, 'Comedor'], ['bunks', 11, 'Literas'], ['bedroom', 19, 'Dormitorio'],
+  ['bathroom', 27, 'Baño'],
+] as const;
+const reviews = [
+  {
+    "name": "José Luis",
+    "year": 2026,
+    "stars": 5,
+    "es": [
+      "Un lugar tranquilo",
+      "La ubicación, la comodidad y la limpieza del apartamento le dejaron ganas de volver."
+    ],
+    "ca": [
+      "Un indret tranquil",
+      "La ubicació, la comoditat i la netedat de l’apartament li van fer venir ganes de tornar-hi."
+    ],
+    "fr": [
+      "Un coin tranquille",
+      "L’emplacement, le confort et la propreté de l’appartement lui ont donné envie de revenir."
+    ],
+    "en": [
+      "A quiet spot",
+      "The location and the clean, comfortable apartment made him want to come back."
+    ]
+  },
+  {
+    "name": "Pilar",
+    "year": 2026,
+    "stars": 5,
+    "es": [
+      "Una llegada sencilla",
+      "Destacó la atención del anfitrión y lo limpio y acogedor que encontró el apartamento reformado."
+    ],
+    "ca": [
+      "Una arribada fàcil",
+      "Va destacar l’atenció de l’amfitrió i va trobar l’apartament reformat molt net i acollidor."
+    ],
+    "fr": [
+      "Une arrivée facile",
+      "Elle a apprécié l’attention de son hôte et trouvé l’appartement rénové très propre et accueillant."
+    ],
+    "en": [
+      "Easy check-in",
+      "She appreciated the attentive host and found the renovated apartment clean and inviting."
+    ]
+  },
+  {
+    "name": "Iain",
+    "year": 2025,
+    "stars": 5,
+    "es": [
+      "Vistas al Mediterráneo",
+      "Además de las vistas al mar, destacó el equipamiento del apartamento y la comunicación con el anfitrión."
+    ],
+    "ca": [
+      "Vistes al Mediterrani",
+      "A més de les vistes al mar, va destacar l’equipament de l’apartament i la comunicació amb l’amfitrió."
+    ],
+    "fr": [
+      "Vue sur la Méditerranée",
+      "Outre la vue sur la mer, il a apprécié les équipements de l’appartement et les échanges avec son hôte."
+    ],
+    "en": [
+      "Mediterranean views",
+      "He loved the sea view, found the apartment well equipped and praised the communication with his host."
+    ]
+  },
+  {
+    "name": "María Eugenia",
+    "year": 2026,
+    "stars": 5,
+    "es": [
+      "Mar en cada ventana",
+      "Le gustó la tranquilidad del apartamento y tener restaurantes y tiendas a poca distancia."
+    ],
+    "ca": [
+      "Mar a cada finestra",
+      "Li va agradar la tranquil·litat de l’apartament i tenir restaurants i botigues ben a prop."
+    ],
+    "fr": [
+      "La mer à chaque fenêtre",
+      "Elle a apprécié le calme de l’appartement et la proximité des restaurants et des commerces."
+    ],
+    "en": [
+      "Sea views from every window",
+      "She enjoyed the peace and quiet of the apartment and having shops and restaurants nearby."
+    ]
+  },
+  {
+    "name": "Elena",
+    "year": 2026,
+    "stars": 5,
+    "es": [
+      "La hamaca del balcón",
+      "Su hija pasó horas en la hamaca frente al mar y Eric respondió enseguida a sus consultas."
+    ],
+    "ca": [
+      "L’hamaca del balcó",
+      "La seva filla va passar hores a l’hamaca davant del mar i l’Eric va respondre de seguida als seus dubtes."
+    ],
+    "fr": [
+      "Le hamac du balcon",
+      "Sa fille a passé des heures dans le hamac face à la mer et Eric répondait rapidement aux questions."
+    ],
+    "en": [
+      "The balcony hammock",
+      "Her daughter spent hours in the hammock overlooking the sea, and Eric was quick to answer her questions."
+    ]
+  },
+  {
+    "name": "Cathy",
+    "year": 2025,
+    "stars": 5,
+    "es": [
+      "Al son de las olas",
+      "Disfrutó de la piscina y de dormirse en una cama muy cómoda escuchando el mar."
+    ],
+    "ca": [
+      "Al so de les onades",
+      "Va gaudir de la piscina i d’adormir-se en un llit molt còmode tot escoltant el mar."
+    ],
+    "fr": [
+      "Au bruit des vagues",
+      "Elle a apprécié la piscine et les lits très confortables où elle s’endormait en écoutant la mer."
+    ],
+    "en": [
+      "The sound of waves",
+      "She enjoyed the pool and falling asleep in a very comfortable bed to the sound of the sea."
+    ]
+  },
+  {
+    "name": "Fanny",
+    "year": 2024,
+    "stars": 4,
+    "es": [
+      "Un ambiente familiar",
+      "Para llegar a la playa basta cruzar el carril bici y el centro queda a diez minutos en coche."
+    ],
+    "ca": [
+      "Un ambient familiar",
+      "Per arribar a la platja només cal travessar el carril bici i el centre queda a deu minuts en cotxe."
+    ],
+    "fr": [
+      "Une ambiance familiale",
+      "Il suffit de traverser la piste cyclable pour rejoindre la plage et le centre est à dix minutes en voiture."
+    ],
+    "en": [
+      "A family atmosphere",
+      "The beach is just across the cycle path and the town centre is a ten-minute drive away."
+    ]
+  },
+  {
+    "name": "Dmytro",
+    "year": 2022,
+    "stars": 5,
+    "es": [
+      "Junto al paseo marítimo",
+      "El apartamento se mantenía fresco pese al calor y había varias marisquerías cerca."
+    ],
+    "ca": [
+      "Vora el passeig marítim",
+      "L’apartament es mantenia fresc malgrat la calor i hi havia diversos restaurants de marisc a prop."
+    ],
+    "fr": [
+      "Près de la promenade",
+      "L’appartement restait frais malgré la chaleur et plusieurs restaurants de fruits de mer se trouvaient à proximité."
+    ],
+    "en": [
+      "By the seafront promenade",
+      "The apartment stayed cool despite the heat, and there were several seafood restaurants nearby."
+    ]
+  },
+  {
+    "name": "Salim",
+    "year": 2022,
+    "stars": 5,
+    "es": [
+      "La hospitalidad de Eric",
+      "Además de las vistas, valoró la cálida acogida de Eric y su flexibilidad como anfitrión."
+    ],
+    "ca": [
+      "L’hospitalitat de l’Eric",
+      "A més de les vistes, va valorar la bona acollida de l’Eric i la seva flexibilitat com a amfitrió."
+    ],
+    "fr": [
+      "L’hospitalité d’Eric",
+      "En plus de la vue, il a apprécié l’accueil chaleureux d’Eric et sa souplesse."
+    ],
+    "en": [
+      "Eric’s hospitality",
+      "Along with the lovely views, he appreciated Eric’s warm welcome and flexibility as a host."
+    ]
+  }
 ];
 const whatsappUrl = 'https://wa.me/34636473596';
 const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English' };
@@ -99,7 +300,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
   <head
     ><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta
       name="theme-color"
-      content="#102a43"
+      content="#ffe32b"
     /><title>La Perla Cambrils — apartamento frente al mar</title><meta
       name="description"
       content="Apartamento frente al mar en Cambrils con terraza, piscina y acceso directo a la playa. Para 4 personas."
@@ -150,44 +351,38 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           </h1><p data-t="hero">
             Tu terraza sobre el Mediterráneo. Despierta con el mar, cruza el jardín y pisa la arena.
           </p><div class="actions">
-            <a class="btn" href="#reserve" data-t="availability">Ver disponibilidad</a><a
-              class="rating"
-              href="#reviews"
-              ><small class="rating-label" data-t="airbnbRating">NUESTRA VALORACIÓN EN AIRBNB:</small><strong
-                >4,8</strong
-              ><span>★★★★★<small data-t="reviews30">30 reseñas de huéspedes</small></span></a>
+            <a class="btn" href="#reserve" data-t="availability">Ver disponibilidad</a>
+            <div class="rating">
+              <a href="#reviews" class="rating-score"><strong>4,8<sub>/5</sub></strong></a>
+              <div>
+                <span aria-hidden="true">★★★★★</span>
+                <a class="rating-link" href={airbnbUrl} target="_blank" rel="noopener noreferrer" data-t="airbnbCount">31 reseñas en Airbnb</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
       <section class="section apartment" id="apartment">
-        <div class="heading reveal"><p class="eyebrow coral" data-t="apartment">EL APARTAMENTO</p></div><div
-          class="intro"
-        >
-          <div class="reveal">
-            <p class="lead" data-t="lead">
-              Un apartamento luminoso y tranquilo en primera línea, con una gran terraza prácticamente sobre
-              la playa y vistas directas al Mediterráneo desde todas las estancias.
-            </p><p data-t="body">
-              Pensado para desayunos al sol, cenas sin prisa y días que empiezan descalzos. Cocina abierta
-              equipada, aire acondicionado, WiFi de 600 Mb y todo lo necesario.
-            </p>
-          </div><div class="facts reveal">
-            {
-              [
-                ['4', 'huéspedes', 'guests'],
-                ['1', 'dormitorio', 'bedroom'],
-                ['3', 'camas', 'beds'],
-                ['1', 'baño', 'bath'],
-              ].map(([n, s, k]) => (
-                <div>
-                  <>
-                    <b>{n}</b>
-                    <span data-t={k}>{s}</span>
-                  </>
-                </div>
-              ))
-            }
+        <div class="intro reveal">
+          <div>
+            <h2 class="eyebrow coral" data-t="apartment">El apartamento</h2>
+            <p class="lead" data-t="lead">Un apartamento luminoso y tranquilo en primera línea, con una gran terraza prácticamente sobre la playa y vistas directas al Mediterráneo desde todas las estancias.</p>
           </div>
+          <p data-t="body">Pensado para desayunos al sol, cenas sin prisa y días que empiezan descalzos. Cocina abierta equipada, aire acondicionado, WiFi de 600 Mb y todo lo necesario.</p>
+        </div>
+        <div class="room-tour">
+          <div class="room-drawing">
+            <div class="floor-plan" role="group" aria-labelledby="plan-tip" set:html={floorPlan}></div>
+            <p id="plan-tip" data-t="planTip">Elige una estancia en el plano para ver su foto.</p>
+          </div>
+          <button type="button" class="room-view" aria-haspopup="dialog">
+            {rooms.map(([key, index, label], i) => (
+              <img data-preview={key} data-index={index} src={pic(ids[index])}
+                alt={label} loading="lazy" decoding="async" class:list={{ current: i === 0 }} aria-hidden="true" />
+            ))}
+            <span class="room-caption">Terraza</span>
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+          </button>
         </div>
         <div class="terrace-feature reveal">
           <img
@@ -203,7 +398,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
               amen.map(([i, s], x) => (
                 <p>
                   <>
-                    <i>{i}</i>
+                    <i class="amenity-icon" set:html={amenIcon(i)}></i>
                     <span data-amen={x}>{s}</span>
                   </>
                 </p>
@@ -231,7 +426,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
         </div><div class="pool-strip">
           {
             pools.map((x, i) => (
-              <button class="openpic" data-src={pic(ids[x])}>
+              <button type="button" class="openpic" data-index={x} aria-haspopup="dialog">
                 <img src={pic(ids[x])} alt={'Piscina ' + (i + 1)} loading="lazy" />
               </button>
             ))
@@ -240,27 +435,33 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
       </section>
       <section class="section gallery" id="gallery">
         <div class="heading reveal">
-          <p class="eyebrow coral">42 MOMENTS</p><h2 data-t="know">Conócela<br />antes de llegar.</h2><p
+          <p class="eyebrow coral" data-t="photoCount">42 FOTOS</p><h2 data-t="know">Conócela<br />antes de llegar.</h2><p
             data-t="everyCorner"
           >
             Cada rincón del apartamento, la terraza, el jardín y la piscina.
           </p>
-        </div><div class="photos">
+        </div><div class="photos" id="gallery-photos">
           {
             ids.map((p, i) => (
-              <button class:list={['openpic', 'reveal', { extra: i >= 12 }]} data-src={pic(p)}>
+              <button type="button" class:list={['openpic', { extra: i >= 12 }]} data-index={i} data-full={pic(p, 1920)} aria-haspopup="dialog">
                 <img src={pic(p)} alt={'La Perla — foto ' + (i + 1)} loading="lazy" />
               </button>
             ))
           }
-        </div><button class="more" data-t="allPhotos">Ver las 42 fotos</button>
+        </div><button type="button" class="more" aria-controls="gallery-photos" aria-expanded="false" data-t="allPhotos">Ver las 42 fotos</button>
       </section>
       <section class="section reviews" id="reviews">
         <div class="rating-card reveal">
-          <div>
-            <small class="rating-label" data-t="airbnbRating">NUESTRA VALORACIÓN EN AIRBNB:</small><strong
-              >4,8</strong
-            ><span>★★★★★<small data-t="rated">Valoración de 30 huéspedes</small></span>
+          <div class="rating-summary">
+            <small class="rating-label" data-t="airbnbRating">NUESTRA VALORACIÓN EN AIRBNB</small>
+            <div class="rating-numbers">
+              <strong>4,8<sub>/5</sub></strong>
+              <div>
+                <span aria-hidden="true">★★★★★</span>
+                <small data-t="rated">31 reseñas</small>
+              </div>
+            </div>
+            <a href={airbnbUrl} class="airbnb-link" target="_blank" rel="noopener noreferrer" data-t="visitAirbnb">Ver La Perla en Airbnb</a>
           </div><div>
             {
               [
@@ -282,20 +483,28 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           <p class="eyebrow" data-t="theySay">LO DICEN ELLOS</p><h2 data-t="memory">
             El recuerdo<br />que se llevan.
           </h2>
-        </div><div class="review-grid">
-          <article>
-            <i>★★★★★</i><blockquote>“Situación inmejorable.”</blockquote><p data-t="r1">
-              Cómodo, limpio y tranquilo. Un lugar al que volver.
-            </p><footer>José Luis · 2026</footer>
-          </article><article>
-            <i>★★★★★</i><blockquote>“Renovado, limpio y acogedor.”</blockquote><p data-t="r2">
-              Entrada fácil, anfitrión atento y una estancia espectacular.
-            </p><footer>Pilar · 2026</footer>
-          </article><article>
-            <i>★★★★★</i><blockquote>“Excelentes vistas al mar.”</blockquote><p data-t="r3">
-              Muy bien equipado y con una comunicación excepcional.
-            </p><footer>Iain · 2025</footer>
-          </article>
+        </div>
+        <div class="review-grid" id="guest-reviews" aria-live="polite">
+          {reviews.map(({ name, year, stars, ...copy }, i) => (
+            <article hidden={i >= 3} data-copy={JSON.stringify(copy)}>
+              <i aria-label={stars + '/5'}>{'★'.repeat(stars)}{'☆'.repeat(5 - stars)}</i>
+              <h3>{copy.es[0]}</h3>
+              <p>{copy.es[1]}</p>
+              <footer>{name} · {year}</footer>
+            </article>
+          ))}
+        </div>
+        <div class="review-controls">
+          <a class="airbnb-link" href={airbnbUrl} target="_blank" rel="noopener noreferrer" data-t="reviewSource">Reseñas resumidas · Leer en Airbnb</a>
+          <div>
+            <button type="button" class="review-prev" aria-controls="guest-reviews" aria-label="Reseñas anteriores">
+              <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+            </button>
+            <span class="review-count" aria-live="polite"></span>
+            <button type="button" class="review-next" aria-controls="guest-reviews" aria-label="Más reseñas">
+              <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+            </button>
+          </div>
         </div>
       </section>
       <section class="section booking" id="reserve">
@@ -396,14 +605,18 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
         ><a href="#reserve" data-t="book">Reservar</a><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-contact data-t="directCta">Consultar por WhatsApp</a>
       </div>
     </footer>
-    <dialog>
-      <button class="lightbox-close" aria-label="Cerrar">×</button><button
-        class="lightbox-prev"
-        aria-label="Foto anterior">‹</button
-      ><img alt="Vista ampliada" /><button class="lightbox-next" aria-label="Foto siguiente">›</button><p
-        class="lightbox-count"
-      >
-      </p>
+    <dialog aria-label="Galería" class="lightbox">
+      <button type="button" class="lightbox-close" aria-label="Cerrar" autofocus>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg>
+      </button>
+      <button type="button" class="lightbox-prev" aria-label="Foto anterior">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m16 3-9 9 9 9"/></svg>
+      </button>
+      <img alt="Vista ampliada" />
+      <button type="button" class="lightbox-next" aria-label="Foto siguiente">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg>
+      </button>
+      <p class="lightbox-count" aria-live="polite"></p>
     </dialog>
     <script>
       import gsap from 'gsap';
@@ -411,25 +624,40 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
       gsap.registerPlugin(ScrollTrigger);
       const T = {
         es: {
+          terrace: "Terraza",
+          living: "Salón",
+          kitchen: "Cocina",
+          dining: "Comedor",
+          bunks: "Literas",
+          bedroom: "Dormitorio",
+          bathroom: "Baño",
+          planTip: "Elige una estancia en el plano para ver su foto.",
+          enlarge: "Ampliar foto",
+          previousPhoto: "Foto anterior",
+          nextPhoto: "Foto siguiente",
+          close: "Cerrar",
+          photo: "Foto",
+          pool: "Piscina",
+          photoCount: "42 fotos",
+          airbnbCount: "31 reseñas en Airbnb",
+          rated: "31 reseñas",
+          airbnbRating: "Nuestra valoración en Airbnb",
+          visitAirbnb: "Ver La Perla en Airbnb",
+          reviewSource: "Reseñas resumidas · Leer en Airbnb",
+          previousReviews: "Reseñas anteriores",
+          moreReviews: "Más reseñas",
           changeLanguage: 'Cambiar idioma',
           menu: 'Menú',
-          airbnbRating: 'NUESTRA VALORACIÓN EN AIRBNB:',
           book: 'Reservar',
           gallery: 'Galería',
           apartment: 'El apartamento',
           kicker: 'PRIMERA LÍNEA · CAMBRILS',
           hero: 'Tu terraza sobre el Mediterráneo. Despierta con el mar, cruza el jardín y pisa la arena.',
           availability: 'Ver disponibilidad',
-          reviews30: '30 reseñas de huéspedes',
           seaHome: 'Aquí el mar no es una vista.<br>Es parte de la casa.',
           lead: 'Un apartamento luminoso y tranquilo en primera línea, con una gran terraza prácticamente sobre la playa y vistas directas al Mediterráneo desde todas las estancias.',
           body: 'Pensado para desayunos al sol, cenas sin prisa y días que empiezan descalzos. Cocina abierta equipada, aire acondicionado, WiFi de 600 Mb y todo lo necesario.',
           guests: 'huéspedes',
-          bedroom: 'dormitorio',
-          beds: 'camas',
-          bath: 'baño',
-          living: 'Salón',
-          bunks: 'Una litera integrada',
           everything: 'Todo lo necesario, y el mar',
           parking: 'El parking comunitario dispone de 5 plazas compartidas, no reservables ni garantizadas.',
           anotherDip: 'UN BAÑO MÁS',
@@ -440,16 +668,12 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           everyCorner: 'Cada rincón del apartamento, la terraza, el jardín y la piscina.',
           allPhotos: 'Ver las 42 fotos',
           less: 'Mostrar menos',
-          rated: 'Valoración de 30 huéspedes',
           location: 'Ubicación',
           communication: 'Comunicación',
           accuracy: 'Exactitud',
           checkin: 'Llegada',
           theySay: 'LO DICEN ELLOS',
           memory: 'El recuerdo<br>que se llevan.',
-          r1: 'Cómodo, limpio y tranquilo. Un lugar al que volver.',
-          r2: 'Entrada fácil, anfitrión atento y una estancia espectacular.',
-          r3: 'Muy bien equipado y con una comunicación excepcional.',
           stay: 'TU ESTANCIA',
           choose: 'Elige tus días<br>junto al mar.',
           self: 'Llegada autónoma',
@@ -465,25 +689,40 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           minStay: 'La estancia mínima fuera de julio y agosto es de 2 noches.',
         },
         ca: {
+          terrace: "Terrassa",
+          living: "Sala d’estar",
+          kitchen: "Cuina",
+          dining: "Menjador",
+          bunks: "Lliteres",
+          bedroom: "Dormitori",
+          bathroom: "Bany",
+          planTip: "Tria una estança al plànol per veure’n la foto.",
+          enlarge: "Amplia la foto",
+          previousPhoto: "Foto anterior",
+          nextPhoto: "Foto següent",
+          close: "Tanca",
+          photo: "Foto",
+          pool: "Piscina",
+          photoCount: "42 fotos",
+          airbnbCount: "31 ressenyes a Airbnb",
+          rated: "31 ressenyes",
+          airbnbRating: "La nostra valoració a Airbnb",
+          visitAirbnb: "Veure La Perla a Airbnb",
+          reviewSource: "Ressenyes resumides · Llegeix-les a Airbnb",
+          previousReviews: "Ressenyes anteriors",
+          moreReviews: "Més ressenyes",
           changeLanguage: 'Canvia l’idioma',
           menu: 'Menú',
-          airbnbRating: 'LA NOSTRA VALORACIÓ A AIRBNB:',
           book: 'Reservar',
           gallery: 'Galeria',
           apartment: 'L’apartament',
           kicker: 'PRIMERA LÍNIA · CAMBRILS',
           hero: 'La teva terrassa sobre el Mediterrani. Desperta amb el mar, travessa el jardí i trepitja la sorra.',
           availability: 'Veure disponibilitat',
-          reviews30: '30 ressenyes de hostes',
           seaHome: 'Aquí el mar no és una vista.<br>És part de la casa.',
           lead: 'Un apartament lluminós i tranquil en primera línia, amb una gran terrassa pràcticament sobre la platja i vistes directes al Mediterrani des de totes les estances.',
           body: 'Pensat per esmorzar al sol, sopar sense presses i començar el dia descalç. Cuina equipada, aire condicionat i WiFi de 600 Mb.',
           guests: 'hostes',
-          bedroom: 'dormitori',
-          beds: 'llits',
-          bath: 'bany',
-          living: 'Sala d’estar',
-          bunks: 'Una llitera integrada',
           everything: 'Tot el necessari, i el mar',
           parking: 'L’aparcament comunitari té 5 places compartides, no reservables ni garantides.',
           anotherDip: 'UN BANY MÉS',
@@ -494,16 +733,12 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           everyCorner: 'Cada racó de l’apartament, la terrassa, el jardí i la piscina.',
           allPhotos: 'Veure les 42 fotos',
           less: 'Mostrar menys',
-          rated: 'Valoració de 30 hostes',
           location: 'Ubicació',
           communication: 'Comunicació',
           accuracy: 'Exactitud',
           checkin: 'Arribada',
           theySay: 'HO DIUEN ELLS',
           memory: 'El record<br>que s’emporten.',
-          r1: 'Còmode, net i tranquil. Un lloc on tornar.',
-          r2: 'Entrada fàcil, amfitrió atent i una estada espectacular.',
-          r3: 'Molt ben equipat i amb una comunicació excepcional.',
           stay: 'LA TEVA ESTADA',
           choose: 'Tria els teus dies<br>al costat del mar.',
           self: 'Arribada autònoma',
@@ -519,25 +754,40 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           minStay: 'L’estada mínima fora de juliol i agost és de 2 nits.',
         },
         fr: {
+          terrace: "Terrasse",
+          living: "Salon",
+          kitchen: "Cuisine",
+          dining: "Salle à manger",
+          bunks: "Lits superposés",
+          bedroom: "Chambre",
+          bathroom: "Salle de bains",
+          planTip: "Sélectionnez une pièce sur le plan pour voir sa photo.",
+          enlarge: "Agrandir la photo",
+          previousPhoto: "Photo précédente",
+          nextPhoto: "Photo suivante",
+          close: "Fermer",
+          photo: "Photo",
+          pool: "Piscine",
+          photoCount: "42 photos",
+          airbnbCount: "31 avis sur Airbnb",
+          rated: "31 avis",
+          airbnbRating: "Notre note sur Airbnb",
+          visitAirbnb: "Voir La Perla sur Airbnb",
+          reviewSource: "Avis résumés · Lire sur Airbnb",
+          previousReviews: "Avis précédents",
+          moreReviews: "Plus d’avis",
           changeLanguage: 'Changer de langue',
           menu: 'Menu',
-          airbnbRating: 'NOTRE NOTE SUR AIRBNB :',
           book: 'Réserver',
           gallery: 'Galerie',
           apartment: 'L’appartement',
           kicker: 'FRONT DE MER · CAMBRILS',
           hero: 'Votre terrasse sur la Méditerranée. Réveillez-vous face à la mer et marchez sur le sable.',
           availability: 'Voir les disponibilités',
-          reviews30: '30 avis de voyageurs',
           seaHome: 'Ici, la mer n’est pas une vue.<br>Elle fait partie de la maison.',
           lead: 'Un appartement lumineux et paisible en front de mer, avec une grande terrasse presque sur la plage et une vue directe depuis chaque pièce.',
           body: 'Pour les petits déjeuners au soleil et les dîners sans hâte. Cuisine équipée, climatisation et WiFi 600 Mb.',
           guests: 'voyageurs',
-          bedroom: 'chambre',
-          beds: 'lits',
-          bath: 'salle de bain',
-          living: 'Salon',
-          bunks: 'Un lit superposé intégré',
           everything: 'Tout le nécessaire, et la mer',
           parking: 'Le parking commun dispose de 5 places partagées, non réservables et non garanties.',
           anotherDip: 'UN BAIN DE PLUS',
@@ -548,16 +798,12 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           everyCorner: 'Chaque recoin de l’appartement, de la terrasse, du jardin et de la piscine.',
           allPhotos: 'Voir les 42 photos',
           less: 'Afficher moins',
-          rated: 'Note de 30 voyageurs',
           location: 'Emplacement',
           communication: 'Communication',
           accuracy: 'Précision',
           checkin: 'Arrivée',
           theySay: 'ILS LE DISENT',
           memory: 'Le souvenir<br>qu’ils emportent.',
-          r1: 'Confortable, propre et calme. Un endroit où revenir.',
-          r2: 'Arrivée facile, hôte attentionné et séjour remarquable.',
-          r3: 'Très bien équipé avec une communication exceptionnelle.',
           stay: 'VOTRE SÉJOUR',
           choose: 'Choisissez vos jours<br>au bord de la mer.',
           self: 'Arrivée autonome',
@@ -573,25 +819,40 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           minStay: 'Hors juillet et août, le séjour minimum est de 2 nuits.',
         },
         en: {
+          terrace: "Terrace",
+          living: "Living room",
+          kitchen: "Kitchen",
+          dining: "Dining area",
+          bunks: "Bunk beds",
+          bedroom: "Bedroom",
+          bathroom: "Bathroom",
+          planTip: "Select a room on the floor plan to see its photo.",
+          enlarge: "Enlarge photo",
+          previousPhoto: "Previous photo",
+          nextPhoto: "Next photo",
+          close: "Close",
+          photo: "Photo",
+          pool: "Pool",
+          photoCount: "42 photos",
+          airbnbCount: "31 reviews on Airbnb",
+          rated: "31 reviews",
+          airbnbRating: "Our Airbnb rating",
+          visitAirbnb: "View La Perla on Airbnb",
+          reviewSource: "Review highlights · Read on Airbnb",
+          previousReviews: "Previous reviews",
+          moreReviews: "More reviews",
           changeLanguage: 'Change language',
           menu: 'Menu',
-          airbnbRating: 'OUR AIRBNB RATING:',
           book: 'Book',
           gallery: 'Gallery',
           apartment: 'The apartment',
           kicker: 'BEACHFRONT · CAMBRILS',
           hero: 'Your terrace above the Mediterranean. Wake up to the sea, cross the garden and step onto the sand.',
           availability: 'Check availability',
-          reviews30: '30 guest reviews',
           seaHome: 'Here the sea is not a view.<br>It is part of the home.',
           lead: 'A bright, peaceful beachfront apartment with a large terrace almost over the beach and direct Mediterranean views from every room.',
           body: 'Made for sunny breakfasts and slow dinners. Equipped kitchen, air conditioning and 600 Mb WiFi.',
           guests: 'guests',
-          bedroom: 'bedroom',
-          beds: 'beds',
-          bath: 'bathroom',
-          living: 'Living room',
-          bunks: 'One built-in bunk bed',
           everything: 'Everything you need, plus the sea',
           parking: 'The shared car park has 5 spaces; they cannot be reserved or guaranteed.',
           anotherDip: 'ONE MORE DIP',
@@ -602,16 +863,12 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           everyCorner: 'Every corner of the apartment, terrace, garden and pool.',
           allPhotos: 'See all 42 photos',
           less: 'Show less',
-          rated: 'Rated by 30 guests',
           location: 'Location',
           communication: 'Communication',
           accuracy: 'Accuracy',
           checkin: 'Check-in',
           theySay: 'IN THEIR WORDS',
           memory: 'The memory<br>they take home.',
-          r1: 'Comfortable, clean and peaceful. A place to return to.',
-          r2: 'Easy check-in, attentive host and a wonderful stay.',
-          r3: 'Very well equipped, with outstanding communication.',
           stay: 'YOUR STAY',
           choose: 'Choose your days<br>by the sea.',
           self: 'Self check-in',
@@ -774,64 +1031,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
         },
       };
       Object.keys(bookingCopy).forEach((l) => Object.assign(T[l], bookingCopy[l]));
-      const A = {
-        es: [
-          'Vistas al mar y jardín',
-          'Piscina comunitaria',
-          'Acceso directo a la playa',
-          'Aire acondicionado',
-          'WiFi 600 Mb + Ethernet',
-          'Cocina equipada',
-          'Lavadora',
-          'Terraza privada',
-          'Parking comunitario',
-          'Mascotas bienvenidas',
-          'TV 43” + Chromecast',
-          'Llegada autónoma',
-        ],
-        ca: [
-          'Vistes al mar i al jardí',
-          'Piscina comunitària',
-          'Accés directe a la platja',
-          'Aire condicionat',
-          'WiFi 600 Mb + Ethernet',
-          'Cuina equipada',
-          'Rentadora',
-          'Terrassa privada',
-          'Aparcament comunitari',
-          'Mascotes benvingudes',
-          'TV 43” + Chromecast',
-          'Arribada autònoma',
-        ],
-        fr: [
-          'Vue mer et jardin',
-          'Piscine partagée',
-          'Accès direct à la plage',
-          'Climatisation',
-          'WiFi 600 Mb + Ethernet',
-          'Cuisine équipée',
-          'Lave-linge',
-          'Terrasse privée',
-          'Parking partagé',
-          'Animaux bienvenus',
-          'TV 43” + Chromecast',
-          'Arrivée autonome',
-        ],
-        en: [
-          'Sea and garden views',
-          'Shared pool',
-          'Direct beach access',
-          'Air conditioning',
-          '600 Mb WiFi + Ethernet',
-          'Equipped kitchen',
-          'Washing machine',
-          'Private terrace',
-          'Shared parking',
-          'Pets welcome',
-          '43” TV + Chromecast',
-          'Self check-in',
-        ],
-      };
+      const A={es:['Llegada autónoma','Caja de seguridad para llaves','Vistas al mar y jardín','Piscina comunitaria','Acceso directo a la playa','Aire acondicionado','WiFi 600 Mb + Ethernet','Cocina equipada','Lavadora','Terraza privada','Parking comunitario','Mascotas bienvenidas','TV 43” + Chromecast'],ca:['Arribada autònoma','Caixa de seguretat per a claus','Vistes al mar i al jardí','Piscina comunitària','Accés directe a la platja','Aire condicionat','WiFi 600 Mb + Ethernet','Cuina equipada','Rentadora','Terrassa privada','Aparcament comunitari','Mascotes benvingudes','TV 43” + Chromecast'],fr:['Arrivée autonome','Coffre à clés','Vue mer et jardin','Piscine partagée','Accès direct à la plage','Climatisation','WiFi 600 Mb + Ethernet','Cuisine équipée','Lave-linge','Terrasse privée','Parking partagé','Animaux bienvenus','TV 43” + Chromecast'],en:['Self check-in','Key safe','Sea and garden views','Shared pool','Direct beach access','Air conditioning','600 Mb WiFi + Ethernet','Equipped kitchen','Washing machine','Private terrace','Shared parking','Pets welcome','43” TV + Chromecast']};
       let lang = localStorage.getItem('perla-lang') || (navigator.language || 'es').slice(0, 2);
       if (!T[lang]) lang = 'es';
       const now = new Date(),
@@ -865,6 +1065,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
         langButton.title = T[l].changeLanguage;
         langButton.querySelector('span').textContent = l.toUpperCase();
         languages.forEach((option) => (option.hidden = option.dataset.lang === l));
+        updateTourLanguage();
         cal();
       }
 
@@ -1092,36 +1293,149 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           cal();
         }
       });
+      // El plano, la galería y la piscina usan las mismas fotos, en su propio orden.
+      const gallery = [...document.querySelectorAll<HTMLButtonElement>('.photos .openpic')];
+      const poolPhotos = [...document.querySelectorAll<HTMLButtonElement>('.pool-strip .openpic')];
+      const roomView = document.querySelector<HTMLButtonElement>('.room-view')!;
+      const previews = [...roomView.querySelectorAll<HTMLImageElement>('[data-preview]')];
+      const roomNodes = [...document.querySelectorAll<SVGGElement>('.floor-plan [data-room]')];
+      const roomCaption = roomView.querySelector('.room-caption')!;
+      const galleryToggle = document.querySelector<HTMLButtonElement>('.more')!;
+      const galleryOrder = gallery.map((_, i) => i);
+      const poolOrder = poolPhotos.map(b => Number(b.dataset.index));
+      const tourOrder = previews.map(img => Number(img.dataset.index));
+      let currentRoom = previews[0];
+
+      function previewRoom(img: HTMLImageElement) {
+        currentRoom = img;
+        const key = img.dataset.preview!;
+        const label = T[lang][key];
+        for (const photo of previews) photo.classList.toggle('current', photo === img);
+        for (const area of roomNodes) area.classList.toggle('is-current', area.dataset.room === key);
+        roomCaption.textContent = label;
+        roomView.setAttribute('aria-label', T[lang].enlarge + ' · ' + label);
+      }
+
+      const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
+      const fullImage = dialog.querySelector('img')!;
+      const counter = dialog.querySelector('.lightbox-count')!;
+      const closePhoto = dialog.querySelector<HTMLButtonElement>('.lightbox-close')!;
+      const prevPhoto = dialog.querySelector<HTMLButtonElement>('.lightbox-prev')!;
+      const nextPhoto = dialog.querySelector<HTMLButtonElement>('.lightbox-next')!;
+      let photoOrder = galleryOrder;
+      let currentPic = 0;
+      function openPic(order: number[], position: number) {
+        photoOrder = order;
+        currentPic = (position + order.length) % order.length;
+        const photo = gallery[order[currentPic]];
+        const thumbnail = photo.querySelector('img')!;
+        if (order === tourOrder) previewRoom(previews[currentPic]);
+        fullImage.alt = order === tourOrder ? roomCaption.textContent! : thumbnail.alt;
+        if (thumbnail.complete && thumbnail.naturalWidth) fullImage.src = thumbnail.src;
+        fullImage.onerror = () => {
+          fullImage.onerror = null;
+          fullImage.src = thumbnail.src;
+        };
+        fullImage.src = photo.dataset.full!;
+        counter.textContent = (order === tourOrder ? fullImage.alt + '   ·   ' : '') +
+          (currentPic + 1) + ' / ' + order.length;
+        if (!dialog.open) dialog.showModal();
+      }
+      gallery.forEach((b, i) => b.addEventListener('click', () => openPic(galleryOrder, i)));
+      poolPhotos.forEach((b, i) => b.addEventListener('click', () => openPic(poolOrder, i)));
+      galleryToggle.addEventListener('click', () => {
+        const expanded = document.body.classList.toggle('show-all');
+        galleryToggle.setAttribute('aria-expanded', String(expanded));
+        galleryToggle.textContent = T[lang][expanded ? 'less' : 'allPhotos'];
+        ScrollTrigger.refresh();
+        const target = expanded ? gallery.find(b => b.classList.contains('extra')) : galleryToggle;
+        target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+      });
+      roomNodes.forEach((area) => {
+        const img = previews.find(p => p.dataset.preview === area.dataset.room)!;
+        const select = () => previewRoom(img);
+        const open = () => openPic(tourOrder, previews.indexOf(img));
+        area.setAttribute('role', 'button');
+        area.setAttribute('tabindex', '0');
+        area.setAttribute('aria-haspopup', 'dialog');
+        area.addEventListener('pointerenter', (event) => {
+          if (event.pointerType !== 'touch' && !dialog.open) select();
+        });
+        area.addEventListener('focus', select);
+        area.addEventListener('click', open);
+        area.addEventListener('keydown', (event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          open();
+        });
+      });
+      roomView.addEventListener('click', () => openPic(tourOrder, previews.indexOf(currentRoom)));
+      const movePhoto = (offset: number) => openPic(photoOrder, currentPic + offset);
+      closePhoto.addEventListener('click', () => dialog.close());
+      prevPhoto.addEventListener('click', () => movePhoto(-1));
+      nextPhoto.addEventListener('click', () => movePhoto(1));
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') movePhoto(-1);
+        if (event.key === 'ArrowRight') movePhoto(1);
+      });
+      let swipeStart: { x: number; y: number } | null = null;
+      fullImage.addEventListener('touchstart', (event) => {
+        const touch = event.touches[0];
+        swipeStart = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+      }, { passive: true });
+      fullImage.addEventListener('touchend', (event) => {
+        if (!swipeStart || (window.visualViewport?.scale ?? 1) > 1) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - swipeStart.x;
+        const dy = touch.clientY - swipeStart.y;
+        swipeStart = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) movePhoto(dx < 0 ? 1 : -1);
+      });
+
+      const cards = [...document.querySelectorAll<HTMLElement>('#guest-reviews article')];
+      const prevReviews = document.querySelector<HTMLButtonElement>('.review-prev')!;
+      const nextReviews = document.querySelector<HTMLButtonElement>('.review-next')!;
+      const reviewCount = document.querySelector('.review-count')!;
+      const compactReviews = matchMedia('(max-width: 850px)');
+      let firstReview = 0;
+      function showReviews(offset = 0) {
+        const size = compactReviews.matches ? 1 : 3;
+        const pages = Math.ceil(cards.length / size);
+        const page = (Math.floor(firstReview / size) + offset + pages) % pages;
+        firstReview = page * size;
+        cards.forEach((card, i) => { card.hidden = i < firstReview || i >= firstReview + size; });
+        reviewCount.textContent = (page + 1) + ' / ' + pages;
+      }
+      nextReviews.addEventListener('click', () => showReviews(1));
+      prevReviews.addEventListener('click', () => showReviews(-1));
+      compactReviews.addEventListener('change', () => showReviews());
+
+      function updateTourLanguage() {
+        const copy = T[lang];
+        cards.forEach(card => {
+          const [title, body] = JSON.parse(card.dataset.copy!)[lang];
+          card.querySelector('h3')!.textContent = title;
+          card.querySelector('p')!.textContent = body;
+        });
+        for (const [element, label] of [
+          [prevReviews, copy.previousReviews], [nextReviews, copy.moreReviews],
+          [prevPhoto, copy.previousPhoto], [nextPhoto, copy.nextPhoto],
+          [dialog, copy.gallery], [closePhoto, copy.close],
+        ] as const) element.setAttribute('aria-label', label);
+        roomNodes.forEach(area => area.setAttribute('aria-label', copy[area.dataset.room!]));
+        previews.forEach(img => { img.alt = copy[img.dataset.preview!]; });
+        gallery.forEach((b, i) => { b.querySelector('img')!.alt = 'La Perla · ' + copy.photo + ' ' + (i + 1); });
+        poolPhotos.forEach((b, i) => { b.querySelector('img')!.alt = copy.pool + ' ' + (i + 1); });
+        galleryToggle.textContent = copy[document.body.classList.contains('show-all') ? 'less' : 'allPhotos'];
+        previewRoom(currentRoom);
+        showReviews();
+      }
       syncGuests();
       apply(lang);
-      document.querySelector('.more')?.addEventListener('click', (e) => {
-        let o = document.body.classList.toggle('show-all');
-        e.currentTarget.textContent = T[lang][o ? 'less' : 'allPhotos'];
-      });
-      const dialog = document.querySelector('dialog'),
-        di = dialog?.querySelector('img'),
-        allPics = [...document.querySelectorAll('.openpic')];
-      let currentPic = 0;
-      function openPic(i) {
-        currentPic = (i + allPics.length) % allPics.length;
-        const b = allPics[currentPic];
-        if (di) {
-          di.src = b.dataset.src;
-          di.alt = b.querySelector('img')?.alt || 'Vista ampliada';
-        }
-        const count = dialog?.querySelector('.lightbox-count');
-        if (count) count.textContent = `${currentPic + 1} / ${allPics.length}`;
-        dialog?.showModal();
-      }
-      allPics.forEach((b, i) => b.addEventListener('click', () => openPic(i)));
-      dialog?.querySelector('.lightbox-close')?.addEventListener('click', () => dialog.close());
-      dialog?.querySelector('.lightbox-prev')?.addEventListener('click', () => openPic(currentPic - 1));
-      dialog?.querySelector('.lightbox-next')?.addEventListener('click', () => openPic(currentPic + 1));
-      dialog?.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') openPic(currentPic - 1);
-        if (e.key === 'ArrowRight') openPic(currentPic + 1);
-        if (e.key === 'Escape') dialog.close();
-      });
+
       if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
         gsap.utils
           .toArray('.reveal')
