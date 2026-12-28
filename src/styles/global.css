@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 :root {
   --cream: #f4eee3;
-  --canary: #ffe32b;
+  --canary: #efd686;
   --ink: #102a43;
   --blue: #075b78;
   --coral: #ef6a4b;
@@ -326,7 +326,7 @@ h2 {
 }
 .floor-plan [data-room] {
   outline: none;
-  cursor: zoom-in;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .room-pin circle, .room-highlight {
