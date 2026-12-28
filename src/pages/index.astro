@@ -300,7 +300,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
   <head
     ><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta
       name="theme-color"
-      content="#ffe32b"
+      content="#efd686"
     /><title>La Perla Cambrils — apartamento frente al mar</title><meta
       name="description"
       content="Apartamento frente al mar en Cambrils con terraza, piscina y acceso directo a la playa. Para 4 personas."
@@ -1305,13 +1305,19 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
       const poolOrder = poolPhotos.map(b => Number(b.dataset.index));
       const tourOrder = previews.map(img => Number(img.dataset.index));
       let currentRoom = previews[0];
+      let hoverTimer: number;
 
       function previewRoom(img: HTMLImageElement) {
+        window.clearTimeout(hoverTimer);
         currentRoom = img;
         const key = img.dataset.preview!;
         const label = T[lang][key];
         for (const photo of previews) photo.classList.toggle('current', photo === img);
-        for (const area of roomNodes) area.classList.toggle('is-current', area.dataset.room === key);
+        for (const area of roomNodes) {
+          const selected = area.dataset.room === key;
+          area.classList.toggle('is-current', selected);
+          area.setAttribute('aria-pressed', String(selected));
+        }
         roomCaption.textContent = label;
         roomView.setAttribute('aria-label', T[lang].enlarge + ' · ' + label);
       }
@@ -1354,19 +1360,21 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
       roomNodes.forEach((area) => {
         const img = previews.find(p => p.dataset.preview === area.dataset.room)!;
         const select = () => previewRoom(img);
-        const open = () => openPic(tourOrder, previews.indexOf(img));
         area.setAttribute('role', 'button');
         area.setAttribute('tabindex', '0');
-        area.setAttribute('aria-haspopup', 'dialog');
+        // Al cruzar el plano hacia la foto, evita seleccionar las zonas de paso.
         area.addEventListener('pointerenter', (event) => {
-          if (event.pointerType !== 'touch' && !dialog.open) select();
+          if (event.pointerType !== 'touch' && !dialog.open) {
+            hoverTimer = window.setTimeout(() => { if (!dialog.open) select(); }, 150);
+          }
         });
+        area.addEventListener('pointerleave', () => window.clearTimeout(hoverTimer));
         area.addEventListener('focus', select);
-        area.addEventListener('click', open);
+        area.addEventListener('click', select);
         area.addEventListener('keydown', (event) => {
           if (event.key !== 'Enter' && event.key !== ' ') return;
           event.preventDefault();
-          open();
+          select();
         });
       });
       roomView.addEventListener('click', () => openPic(tourOrder, previews.indexOf(currentRoom)));
