@@ -298,7 +298,17 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
 <!doctype html>
 <html lang="es">
   <head
-    ><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta
+    ><meta charset="utf-8" />
+    <link rel="canonical" href="https://www.laperlacambrils.com/" />
+    <script is:inline>
+      if (location.hostname === 'laperlacambrils.com') {
+        const url = new URL(location.href);
+        url.protocol = 'https:';
+        url.hostname = 'www.laperlacambrils.com';
+        location.replace(url.href);
+      }
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" /><meta
       name="theme-color"
       content="#efd686"
     /><title>La Perla Cambrils — apartamento frente al mar</title><meta
@@ -562,14 +572,14 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
               Máximo 4 personas. Los menores de 17 años no pagan tasa turística.
             </p>
           </div>
-          <p class="night-note" data-t="nightNote">Precio por noche con limpieza e IVA incluidos.</p>
+          <p class="night-note" data-t="nightNote">Precio base por noche con limpieza e IVA incluidos. Suplemento del 20 % para 2 noches y del 10 % para 3 noches.</p>
           <div id="week" class="week" aria-hidden="true"></div>
           <div id="days" class="days" role="group" aria-labelledby="month"></div>
           <p class="legend">
             <span><i class="legend-swatch available"></i><i data-t="available">A consultar</i></span>
             <span><i class="legend-swatch selected"></i><i data-t="selected">Seleccionado</i></span>
           </p>
-          <p class="stay-rule" id="stay-rule" data-t="stayRule">Mínimo 2 noches. En julio y agosto, de domingo a domingo.</p>
+          <p class="stay-rule" id="stay-rule" data-t="stayRule">Mínimo 2 noches. En septiembre puedes llegar cualquier día. En los demás meses, las semanas completas van de domingo a domingo. Julio y agosto solo se reservan por semanas.</p>
           <div class="selection" id="selection" role="status" data-t="selectDates">Selecciona la entrada y la salida</div>
           <div class="quote" id="quote" aria-live="polite" hidden></div>
           <div class="inquiry" id="inquiry">
@@ -646,6 +656,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
       <p class="lightbox-count" aria-live="polite"></p>
     </dialog>
     <script>
+      import { nightlyCents, priceStay, petCents, touristTaxCents } from '../pricing.mjs';
       import gsap from 'gsap';
       import { ScrollTrigger } from 'gsap/ScrollTrigger';
       gsap.registerPlugin(ScrollTrigger);
@@ -941,9 +952,10 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           included: 'Limpieza, sábanas y toallas incluidas',
           directBenefit: '10 % de descuento a partir de 5 noches, excepto en junio, julio y agosto.',
           directCta: 'Consultar por WhatsApp',
-          nightNote: 'Precio por noche con limpieza e IVA incluidos.',
-          stayRule: 'Mínimo 2 noches. Las semanas completas y las estancias de julio y agosto son de domingo a domingo.',
-          weeklyOnly: 'Las semanas completas se reservan de domingo a domingo.',
+          shortStay: 'Estancia corta',
+          nightNote: 'Precio base por noche con limpieza e IVA incluidos. Suplemento del 20 % para 2 noches y del 10 % para 3 noches.',
+          stayRule: 'Mínimo 2 noches. En septiembre puedes llegar cualquier día. En los demás meses, las semanas completas van de domingo a domingo. Julio y agosto solo se reservan por semanas.',
+          weeklyOnly: 'Las semanas completas se reservan de domingo a domingo, excepto si llegas en septiembre.',
           previousMonth: 'Mes anterior',
           nextMonth: 'Mes siguiente',
           selectDates: 'Selecciona la entrada y la salida',
@@ -977,9 +989,10 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           included: 'Neteja, llençols i tovalloles inclosos',
           directBenefit: '10 % de descompte a partir de 5 nits, excepte al juny, juliol i agost.',
           directCta: 'Consulta per WhatsApp',
-          nightNote: 'Preu per nit amb neteja i IVA inclosos.',
-          stayRule: 'Mínim 2 nits. Les setmanes completes i les estades de juliol i agost són de diumenge a diumenge.',
-          weeklyOnly: 'Les setmanes completes es reserven de diumenge a diumenge.',
+          shortStay: 'Estada curta',
+          nightNote: 'Preu base per nit amb neteja i IVA inclosos. Suplement del 20 % per a 2 nits i del 10 % per a 3 nits.',
+          stayRule: 'Mínim 2 nits. Al setembre pots arribar qualsevol dia. La resta de mesos, les setmanes completes van de diumenge a diumenge. Al juliol i a l’agost només es pot reservar per setmanes.',
+          weeklyOnly: 'Les setmanes completes es reserven de diumenge a diumenge, excepte si arribes al setembre.',
           previousMonth: 'Mes anterior',
           nextMonth: 'Mes següent',
           selectDates: 'Tria l’entrada i la sortida',
@@ -1013,9 +1026,10 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           included: 'Ménage, draps et serviettes inclus',
           directBenefit: '10 % de réduction dès 5 nuits, sauf en juin, juillet et août.',
           directCta: 'Contacter sur WhatsApp',
-          nightNote: 'Prix par nuit, ménage et TVA inclus.',
-          stayRule: '2 nuits minimum. Les semaines entières et les séjours en juillet et août vont du dimanche au dimanche.',
-          weeklyOnly: 'Les semaines entières se réservent du dimanche au dimanche.',
+          shortStay: 'Court séjour',
+          nightNote: 'Tarif de base par nuit, ménage et TVA inclus. Supplément de 20 % pour 2 nuits et de 10 % pour 3 nuits.',
+          stayRule: '2 nuits minimum. En septembre, vous pouvez arriver le jour de votre choix. Les autres mois, les semaines entières vont du dimanche au dimanche. En juillet et août, la location se fait uniquement à la semaine.',
+          weeklyOnly: 'Les semaines entières se réservent du dimanche au dimanche, sauf pour les arrivées en septembre.',
           previousMonth: 'Mois précédent',
           nextMonth: 'Mois suivant',
           selectDates: 'Choisissez l’arrivée et le départ',
@@ -1049,9 +1063,10 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           included: 'Cleaning, bed linen and towels included',
           directBenefit: '10% off stays of 5 nights or more, except in June, July and August.',
           directCta: 'Contact us on WhatsApp',
-          nightNote: 'Price per night including cleaning and VAT.',
-          stayRule: 'Minimum 2 nights. Whole weeks and stays in July and August run Sunday to Sunday.',
-          weeklyOnly: 'Whole weeks run Sunday to Sunday.',
+          shortStay: 'Short stay',
+          nightNote: 'Base rate per night including cleaning and VAT. A 20% surcharge applies to 2-night stays and 10% to 3-night stays.',
+          stayRule: 'Minimum 2 nights. Arrive any day in September. In other months, full weeks run Sunday to Sunday. July and August are available by the week only.',
+          weeklyOnly: 'Full weeks run Sunday to Sunday unless you arrive in September.',
           previousMonth: 'Previous month',
           nextMonth: 'Next month',
           selectDates: 'Select check-in and check-out',
@@ -1164,9 +1179,6 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
       });
       matchMedia('(max-width: 850px)').addEventListener('change', () => showPanel());
       const loc = { ca: 'ca-ES', es: 'es-ES', fr: 'fr-FR', en: 'en-GB' };
-      // Importes en céntimos. La limpieza y el IVA forman parte del alojamiento.
-      const nightlyCents = { 4: 12143, 5: 13357, 6: 15714, 7: 19643, 8: 22357, 9: 17286, 10: 13357 };
-      const petCents = 2000, touristTaxCents = 250, taxNightLimit = 7;
       const guestCount = document.querySelector('#guest-count'),
         adultCount = document.querySelector('#adult-count'),
         hasPets = document.querySelector('#has-pets'),
@@ -1186,34 +1198,6 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
       }
       function money(cents) {
         return (cents / 100).toLocaleString(loc[lang], {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
-      }
-
-      // Los días en UTC permiten recorrer noches completas incluso al cambiar la hora.
-      function priceStay(start, end, adults, pets) {
-        const first = Date.parse(start), last = Date.parse(end);
-        const night = 86400000, nights = (last - first) / night;
-        const summer = [6, 7].includes(new Date(first).getUTCMonth());
-        if (nights < 2) return { error: 'minStay' };
-        if ((summer || nights % 7 === 0) &&
-            (new Date(first).getUTCDay() !== 0 || new Date(last).getUTCDay() !== 0)) {
-          return { error: summer ? 'sundayOnly' : 'weeklyOnly' };
-        }
-        let stay = 0, eligibleCents = 0, discountedNights = 0;
-        for (let t = first; t < last; t += night) {
-          const month = new Date(t).getUTCMonth() + 1;
-          const price = nightlyCents[month];
-          stay += price;
-          if (nights >= 5 && (month < 6 || month > 8)) {
-            eligibleCents += price;
-            discountedNights++;
-          }
-        }
-        const discount = Math.round(eligibleCents / 10);
-        const petTotal = pets * petCents;
-        const taxedNights = Math.min(nights, taxNightLimit);
-        const tax = adults * taxedNights * touristTaxCents;
-        const total = stay - discount + petTotal + tax;
-        return { nights, stay, discountedNights, discount, petTotal, taxedNights, tax, total };
       }
 
       function syncGuests() {
@@ -1250,8 +1234,9 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           if (result.error) {
             selection.textContent = l[result.error];
           } else {
-            const { nights, stay, discountedNights, discount, petTotal, taxedNights, tax, total } = result;
+            const { nights, stay, discountedNights, discount, surcharge, surchargePercent, petTotal, taxedNights, tax, total } = result;
             const dates = formatDate(selectStart) + ' → ' + formatDate(selectEnd) + ' · ' + nights + ' ' + l.nights;
+            const surchargeLabel = l.shortStay + ' · +' + surchargePercent + '%';
             const discountLabel = l.discount + ' · ' + discountedNights + ' ' + (discountedNights === 1 ? l.discountUnit : l.nights);
             selection.textContent = dates;
             quote.hidden = false;
@@ -1259,12 +1244,14 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
               <div class="quote-title"><strong>${l.totalConcept}</strong><b>${money(total)}</b></div>
               <div class="quote-lines">
                 <p><span>${l.stayConcept} · ${nights} ${l.nights}</span><b>${money(stay)}</b></p>
+                ${surcharge ? `<p><span>${surchargeLabel}</span><b>+${money(surcharge)}</b></p>` : ''}
                 ${discount ? `<p class="discount-line"><span>${discountLabel}</span><b>−${money(discount)}</b></p>` : ''}
                 ${pets ? `<p><span>${l.petsConcept} · ${pets} × ${money(petCents)}</span><b>${money(petTotal)}</b></p>` : ''}
                 <p><span>${l.touristTaxConcept} · ${adults} × ${taxedNights} × ${money(touristTaxCents)}</span><b>${money(tax)}</b></p>
               </div>
               <small>${l.quoteNote}</small>`;
             inquiryLines.push(dates, party);
+            if (surcharge) inquiryLines.push(surchargeLabel + ' · +' + money(surcharge));
             if (discount) inquiryLines.push(discountLabel + ' · −' + money(discount));
             inquiryLines.push(l.totalConcept + ' · ' + money(total));
           }
@@ -1302,7 +1289,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
             busy = blocked.includes(iso),
             selected = !!selectStart && iso >= selectStart && iso <= (selectEnd || selectStart);
           const edge = iso === selectStart || iso === selectEnd;
-          const price = money(nightlyCents[m + 1]);
+          const price = money(nightlyCents(iso));
           const label = [formatDate(iso), price + ' ' + T[lang].perNight, busy ? T[lang].occupied : '', edge ? (iso === selectStart ? T[lang].fromDate : T[lang].toDate) : ''].filter(Boolean).join(', ');
           const status = past ? 'past' : busy ? 'busy' : selected ? 'selected' : 'available';
           d.insertAdjacentHTML(
