@@ -536,7 +536,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           </ul>
           <div class="direct-callout">
             <span class="eyebrow" data-t="directTitle">RESERVA DIRECTA</span>
-            <strong data-t="directBenefit">10 % de descuento a partir de 5 noches, excepto en junio, julio y agosto.</strong>
+            <strong data-t="directBenefit">10 % de descuento desde 5 noches, excepto en junio, julio, agosto, Semana Santa y el puente del Pilar.</strong>
             <a href={whatsappUrl} data-contact target="_blank" rel="noopener noreferrer" data-t="directCta">Consultar por WhatsApp</a>
           </div>
         </div><div class="calendar reveal">
@@ -577,9 +577,11 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           <div id="days" class="days" role="group" aria-labelledby="month"></div>
           <p class="legend">
             <span><i class="legend-swatch available"></i><i data-t="available">A consultar</i></span>
+            <span><i class="legend-swatch occupied"></i><i data-t="occupied">No disponible</i></span>
             <span><i class="legend-swatch selected"></i><i data-t="selected">Seleccionado</i></span>
           </p>
           <p class="stay-rule" id="stay-rule" data-t="stayRule">Mínimo 2 noches. En septiembre puedes llegar cualquier día. En los demás meses, las semanas completas van de domingo a domingo. Julio y agosto solo se reservan por semanas.</p>
+          <p class="stay-rule" id="holiday-rule" data-t="holidayMinimum">Del 25 al 28 de marzo y del 23 al 26 de junio, mínimo 4 noches. Del 8 al 11 de octubre, mínimo 3 noches.</p>
           <div class="selection" id="selection" role="status" data-t="selectDates">Selecciona la entrada y la salida</div>
           <div class="quote" id="quote" aria-live="polite" hidden></div>
           <div class="inquiry" id="inquiry">
@@ -656,7 +658,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
       <p class="lightbox-count" aria-live="polite"></p>
     </dialog>
     <script>
-      import { nightlyCents, priceStay, petCents, touristTaxCents } from '../pricing.mjs';
+      import { nightlyCents, priceStay, petCents, touristTaxCents, openingDate, isBlocked } from '../pricing.mjs';
       import gsap from 'gsap';
       import { ScrollTrigger } from 'gsap/ScrollTrigger';
       gsap.registerPlugin(ScrollTrigger);
@@ -723,7 +725,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           self: 'Llegada autónoma',
           pets: 'Se admiten mascotas',
           available: 'A consultar',
-          occupied: 'Ocupado',
+          occupied: 'No disponible',
           selected: 'Seleccionado',
           footer: 'Primera línea de mar. Un apartamento para vivir Cambrils a otro ritmo.',
           registration: 'Registro turístico',
@@ -794,7 +796,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           self: 'Arribada autònoma',
           pets: 'S’admeten mascotes',
           available: 'A consultar',
-          occupied: 'Ocupat',
+          occupied: 'No disponible',
           selected: 'Seleccionat',
           footer: 'Primera línia de mar. Un apartament per viure Cambrils a un altre ritme.',
           registration: 'Registre turístic',
@@ -865,7 +867,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           self: 'Arrivée autonome',
           pets: 'Animaux acceptés',
           available: 'Sur demande',
-          occupied: 'Occupé',
+          occupied: 'Indisponible',
           selected: 'Sélectionné',
           footer: 'Front de mer. Un appartement pour vivre Cambrils à un autre rythme.',
           registration: 'Numéro d’enregistrement',
@@ -936,7 +938,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           self: 'Self check-in',
           pets: 'Pets allowed',
           available: 'On request',
-          occupied: 'Booked',
+          occupied: 'Unavailable',
           selected: 'Selected',
           footer: 'Beachfront. An apartment for experiencing Cambrils at a different pace.',
           registration: 'Tourist registration',
@@ -950,7 +952,13 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
         es: {
           bookBody: 'Selecciona la entrada y la salida para ver el total. Te confirmo la disponibilidad por WhatsApp.',
           included: 'Limpieza, sábanas y toallas incluidas',
-          directBenefit: '10 % de descuento a partir de 5 noches, excepto en junio, julio y agosto.',
+          directBenefit: '10 % de descuento desde 5 noches, excepto en junio, julio, agosto, Semana Santa y el puente del Pilar.',
+          unavailableStay: 'Estas fechas incluyen noches no disponibles. Elige otro intervalo.',
+          closedDate: 'Fuera de temporada',
+          exitOnly: 'Solo salida',
+          fourMinimum: 'Estancia mínima de 4 noches para estas fechas.',
+          threeMinimum: 'Estancia mínima de 3 noches para estas fechas.',
+          holidayMinimum: 'Del 25 al 28 de marzo y del 23 al 26 de junio, mínimo 4 noches. Del 8 al 11 de octubre, mínimo 3 noches.',
           directCta: 'Consultar por WhatsApp',
           shortStay: 'Estancia corta',
           nightNote: 'Precio base por noche con limpieza e IVA incluidos. Suplemento del 20 % para 2 noches y del 10 % para 3 noches.',
@@ -987,7 +995,13 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
         ca: {
           bookBody: 'Tria l’entrada i la sortida per veure el total. Et confirmo la disponibilitat per WhatsApp.',
           included: 'Neteja, llençols i tovalloles inclosos',
-          directBenefit: '10 % de descompte a partir de 5 nits, excepte al juny, juliol i agost.',
+          directBenefit: '10 % de descompte a partir de 5 nits, excepte al juny, juliol, agost, Setmana Santa i el pont del Pilar.',
+          unavailableStay: 'Hi ha nits no disponibles en aquestes dates. Tria un altre període.',
+          closedDate: 'Fora de temporada',
+          exitOnly: 'Només sortida',
+          fourMinimum: 'Estada mínima de 4 nits per a aquestes dates.',
+          threeMinimum: 'Estada mínima de 3 nits per a aquestes dates.',
+          holidayMinimum: 'Del 25 al 28 de març i del 23 al 26 de juny, mínim 4 nits. Del 8 a l’11 d’octubre, mínim 3 nits.',
           directCta: 'Consulta per WhatsApp',
           shortStay: 'Estada curta',
           nightNote: 'Preu base per nit amb neteja i IVA inclosos. Suplement del 20 % per a 2 nits i del 10 % per a 3 nits.',
@@ -1024,7 +1038,13 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
         fr: {
           bookBody: 'Choisissez vos dates d’arrivée et de départ pour voir le total. Je vous confirmerai la disponibilité sur WhatsApp.',
           included: 'Ménage, draps et serviettes inclus',
-          directBenefit: '10 % de réduction dès 5 nuits, sauf en juin, juillet et août.',
+          directBenefit: '10 % de réduction dès 5 nuits, sauf en juin, juillet, août, à Pâques et pendant le pont du 12 octobre.',
+          unavailableStay: 'Certaines nuits sont indisponibles. Choisissez d’autres dates.',
+          closedDate: 'Hors saison',
+          exitOnly: 'Départ uniquement',
+          fourMinimum: 'Séjour minimum de 4 nuits à ces dates.',
+          threeMinimum: 'Séjour minimum de 3 nuits à ces dates.',
+          holidayMinimum: 'Minimum de 4 nuits du 25 au 28 mars et du 23 au 26 juin, et de 3 nuits du 8 au 11 octobre.',
           directCta: 'Contacter sur WhatsApp',
           shortStay: 'Court séjour',
           nightNote: 'Tarif de base par nuit, ménage et TVA inclus. Supplément de 20 % pour 2 nuits et de 10 % pour 3 nuits.',
@@ -1061,7 +1081,13 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
         en: {
           bookBody: 'Choose your check-in and check-out dates to see the total. I’ll confirm availability on WhatsApp.',
           included: 'Cleaning, bed linen and towels included',
-          directBenefit: '10% off stays of 5 nights or more, except in June, July and August.',
+          directBenefit: '10% off stays of 5 nights or more, except in June, July, August, at Easter and over the 12 October holiday weekend.',
+          unavailableStay: 'Some nights are unavailable. Please choose different dates.',
+          closedDate: 'Out of season',
+          exitOnly: 'Check-out only',
+          fourMinimum: 'A minimum stay of 4 nights applies to these dates.',
+          threeMinimum: 'A minimum stay of 3 nights applies to these dates.',
+          holidayMinimum: 'Minimum stay of 4 nights for 25–28 March and 23–26 June, and 3 nights for 8–11 October.',
           directCta: 'Contact us on WhatsApp',
           shortStay: 'Short stay',
           nightNote: 'Base rate per night including cleaning and VAT. A 20% surcharge applies to 2-night stays and 10% to 3-night stays.',
@@ -1100,13 +1126,12 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
       const A={es:['Llegada autónoma','Caja de seguridad para llaves','Vistas al mar y jardín','Piscina comunitaria','Acceso directo a la playa','Aire acondicionado','WiFi 600 Mb + Ethernet','Cocina equipada','Lavadora','Terraza privada','Parking comunitario','Mascotas bienvenidas','TV 43” + Chromecast'],ca:['Arribada autònoma','Caixa de seguretat per a claus','Vistes al mar i al jardí','Piscina comunitària','Accés directe a la platja','Aire condicionat','WiFi 600 Mb + Ethernet','Cuina equipada','Rentadora','Terrassa privada','Aparcament comunitari','Mascotes benvingudes','TV 43” + Chromecast'],fr:['Arrivée autonome','Coffre à clés','Vue mer et jardin','Piscine partagée','Accès direct à la plage','Climatisation','WiFi 600 Mb + Ethernet','Cuisine équipée','Lave-linge','Terrasse privée','Parking partagé','Animaux bienvenus','TV 43” + Chromecast'],en:['Self check-in','Key safe','Sea and garden views','Shared pool','Direct beach access','Air conditioning','600 Mb WiFi + Ethernet','Equipped kitchen','Washing machine','Private terrace','Shared parking','Pets welcome','43” TV + Chromecast']};
       let lang = localStorage.getItem('perla-lang') || (navigator.language || 'es').slice(0, 2);
       if (!T[lang]) lang = 'es';
-      const now = new Date(),
-        seasonYear =
-          now.getMonth() >= 3 && now.getMonth() <= 9
-            ? now.getFullYear()
-            : now.getFullYear() + (now.getMonth() > 9 ? 1 : 0);
-      let date = new Date(seasonYear, seasonYear === now.getFullYear() ? Math.max(3, now.getMonth()) : 3, 1),
-        blocked = [],
+      const now = new Date();
+      const seasonYear = now.getFullYear() + (now.getMonth() > 9 ? 1 : 0);
+      const opens = openingDate(seasonYear);
+      const firstMonth = Number(opens.slice(5, 7)) - 1;
+      document.querySelector('#holiday-rule').hidden = seasonYear !== 2027;
+      let date = new Date(seasonYear, seasonYear === now.getFullYear() ? Math.max(firstMonth, now.getMonth()) : firstMonth, 1),
         selectStart = null,
         selectEnd = null;
       const menuButton = document.querySelector('.menu');
@@ -1267,11 +1292,11 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           prev = document.querySelector('#prev'),
           next = document.querySelector('#next');
         if (!w || !d || !h) return;
-        date = new Date(seasonYear, Math.max(3, Math.min(9, m)), 1);
+        date = new Date(seasonYear, Math.max(firstMonth, Math.min(9, m)), 1);
         y = date.getFullYear();
         m = date.getMonth();
         h.textContent = new Intl.DateTimeFormat(loc[lang], { month: 'long', year: 'numeric' }).format(date);
-        if (prev) prev.disabled = m <= 3;
+        if (prev) prev.disabled = m <= firstMonth;
         if (next) next.disabled = m >= 9;
         let labels = {
           es: ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa', 'Do'],
@@ -1286,16 +1311,23 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
         for (let n = 1; n <= new Date(y, m + 1, 0).getDate(); n++) {
           let iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(n).padStart(2, '0'),
             past = new Date(y, m, n) < new Date(today.getFullYear(), today.getMonth(), today.getDate()),
-            busy = blocked.includes(iso),
+            closed = iso < opens || past,
+            busy = isBlocked(iso),
             selected = !!selectStart && iso >= selectStart && iso <= (selectEnd || selectStart);
+          // A guest may leave on the first day of another booking.
+          const onlyExit = busy && selectStart && !selectEnd && selectStart < iso &&
+            !priceStay(selectStart, iso, 0, 0).error;
+          const disabled = closed || (busy && !onlyExit);
           const edge = iso === selectStart || iso === selectEnd;
-          const price = money(nightlyCents(iso));
-          const label = [formatDate(iso), price + ' ' + T[lang].perNight, busy ? T[lang].occupied : '', edge ? (iso === selectStart ? T[lang].fromDate : T[lang].toDate) : ''].filter(Boolean).join(', ');
-          const status = past ? 'past' : busy ? 'busy' : selected ? 'selected' : 'available';
+          const price = closed || busy ? '' : money(nightlyCents(iso));
+          const info = closed ? T[lang].closedDate : onlyExit ? T[lang].exitOnly :
+            busy ? T[lang].occupied : price + ' ' + T[lang].perNight;
+          const label = [formatDate(iso), info, edge ? (iso === selectStart ? T[lang].fromDate : T[lang].toDate) : ''].filter(Boolean).join(', ');
+          const status = closed ? 'past' : selected ? 'selected' : onlyExit ? 'checkout-only' : busy ? 'busy' : 'available';
           d.insertAdjacentHTML(
             'beforeend',
-            `<button type="button" ${past || busy ? 'disabled' : ''} data-date="${iso}" aria-pressed="${selected}" aria-label="${label}" class="${status}${edge ? ' range-edge' : ''}">
-              <span class="day-number">${n}</span><span class="night-price">${price}</span>
+            `<button type="button" ${disabled ? 'disabled' : ''} data-date="${iso}" aria-pressed="${selected}" aria-label="${label}" class="${status}${edge ? ' range-edge' : ''}">
+              <span class="day-number">${n}</span><span class="night-price">${onlyExit ? T[lang].toDate : price}</span>
             </button>`,
           );
         }
@@ -1320,7 +1352,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
         showSelection();
       }
       document.querySelector('#prev')?.addEventListener('click', () => {
-        if (date.getMonth() > 3) {
+        if (date.getMonth() > firstMonth) {
           date = new Date(date.getFullYear(), date.getMonth() - 1, 1);
           cal();
         }
