@@ -1581,3 +1581,12 @@ header, .section, .amenities > div, .amenities p, .rating-card, .rating-card p {
     padding: 16px;
   }
 }
+.days button.checkout-only {
+  background: #fff3cc;
+  box-shadow: inset 0 0 0 1px #dca655;
+}
+.days button.checkout-only .night-price {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#holiday-rule[hidden] { display: none; }
