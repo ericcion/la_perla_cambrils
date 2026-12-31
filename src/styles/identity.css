@@ -1,0 +1,27 @@
+@font-face {
+  font-family: 'Clash Grotesk';
+  src: url('/ClashGrotesk-Variable.ttf') format('truetype');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --title: 'Clash Grotesk', 'DM Sans', sans-serif;
+  --ink: #2d2d2d;
+  --canary: #efd686;
+  --terracotta: #bf4e21;
+  --cream: #faf6ed;
+  --white: #fffdf8;
+}
+.brand {
+  display:block;
+  width: max-content;
+}
+.brand img {
+  display: block;
+  width: 140px;
+  height: auto;
+}
+@media (max-width: 850px) {
+  .brand img {width: 115px}
+}

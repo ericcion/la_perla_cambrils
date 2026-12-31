@@ -1,27 +1,26 @@
-// Direct bookings. Net accommodation targets in euros for seven nights,
-// including cleaning and VAT but excluding tourist tax and pets.
-// In split weeks allocate the balance to the nights in the earlier month.
+// Accommodation only. All quote amounts are integer cents, before VAT unless noted.
+// Convert the prior VAT-inclusive tariffs once. Keep fractions until the stay is summed.
+export const petCents = 2000;
+export const weeklyLimit = 125000;
+const day = 86400000;
+const net = euros => euros * 1000 / 11;
+const regular = euros => net(euros) / 0.9; // Weekly offers already included the 10% discount.
 const rates = [
-  ['03-20', 765],
-  ['05-01', 840],
-  ['06-01', 1100],
-  ['06-20', 1200],
-  ['06-27', (1250 * 7 - 3 * 1375) / 4],
-  ['07-01', 1375],
-  ['08-01', 1565],
-  ['08-22', 1450],
-  ['08-29', (1293 * 7 - 4 * 1089) / 3],
-  ['09-01', 1089],
-  ['09-12', 995],
-  ['09-19', 950],
-  ['09-26', (875 * 7 - 2 * 795) / 5],
-  ['10-01', 795],
+  ['03-20', regular(765)],
+  ['05-01', regular(840)],
+  ['06-01', net(1100)],
+  ['06-20', net(1200)],
+  ['06-27', (net(1250) * 7 - 3 * weeklyLimit) / 4],
+  ['07-01', weeklyLimit],
+  ['08-29', (net(1293) * 7 - 4 * regular(1089)) / 3],
+  ['09-01', regular(1089)],
+  ['09-12', regular(995)],
+  ['09-19', regular(950)],
+  ['09-26', regular((875 * 7 - 2 * 795) / 5)],
+  ['10-01', regular(795)],
 ];
 
-export const petCents = 2000, touristTaxCents = 250;
-const day = 86400000;
-
-// All intervals below include the first night and exclude the checkout date.
+// The end date is checkout, never an occupied night.
 const unavailable = [
   ['2027-06-13', '2027-06-27'],
   ['2027-07-04', '2027-07-11'],
@@ -35,74 +34,81 @@ export function isBlocked(iso) {
   return unavailable.some(([from, to]) => from <= iso && iso < to);
 }
 
-// Rates use unrounded cents until the final sum. Short-stay adjustments
-// apply once, so the two- and three-night offers use the same pricing logic.
+export function sundayRequired(iso) {
+  return ['07', '08'].includes(iso.slice(5, 7));
+}
+
 const specials = [
-  // Start, checkout, base cents per night, long-stay discount, minimum nights.
-  ['2027-03-25', '2027-03-29', 17000, false, 4],
-  ['2027-04-01', '2027-04-04', 42000 / 3 / 1.1, true, 2],
-  ['2027-04-22', '2027-04-25', 40000 / 3, true, 2],
-  ['2027-06-20', '2027-06-23', 50000 / 3, false, 2],
-  ['2027-06-23', '2027-06-27', 18750, false, 4],
-  ['2027-09-10', '2027-09-12', 41500 / 2 / 1.2, true, 2],
-  ['2027-10-08', '2027-10-12', 14000, false, 3],
+  // Start, checkout, accommodation per night before the short-stay surcharge.
+  ['2027-03-25', '2027-03-29', net(170)],
+  ['2027-04-01', '2027-04-04', net(420 / 3 / 1.1)],
+  ['2027-04-22', '2027-04-25', net(400 / 3)],
+  ['2027-06-20', '2027-06-23', net(500 / 3)],
+  ['2027-06-23', '2027-06-27', net(750 / 4)],
+  ['2027-09-10', '2027-09-12', net(415 / 2 / 1.2)],
+  ['2027-10-08', '2027-10-12', net(140)],
 ];
 
-function rate(iso) {
+function nightlyBase(iso) {
   const special = specials.find(([from, to]) => from <= iso && iso < to);
-  if (special) {
-    const [, , base, eligible, minimum] = special;
-    return { base, long: eligible ? base * 0.9 : base, eligible, minimum };
-  }
   const md = iso.slice(5);
-  const weekly = rates.findLast(([start]) => md >= start)[1];
-  const eligible = md < '06-01' || md >= '09-01';
-  const long = weekly * 100 / 7;
-  return { base: eligible ? long / 0.9 : long, long, eligible, minimum: 2 };
+  const rate = special ? special[2] : rates.findLast(([start]) => md >= start)?.[1] / 7;
+  return Math.min(rate, weeklyLimit / 7);
 }
 
+// Calendar shows VAT-inclusive short-term accommodation, without occupancy charges.
 export function nightlyCents(iso) {
-  return Math.round(rate(iso).base);
+  return Math.round(nightlyBase(iso) * 1.1);
 }
 
-export function priceStay(start, end, adults, pets) {
+function qualifies(start, end) {
+  const year = start.slice(0, 4);
+  return ![
+    [year + '-06-01', year + '-09-01'],
+    ['2027-03-25', '2027-03-29'],
+    ['2027-10-08', '2027-10-12'],
+  ].some(([from, to]) => start < to && end > from);
+}
+
+export function priceStay(start, end, adults = 0, pets = 0) {
   const first = Date.parse(start), last = Date.parse(end);
   const nights = (last - first) / day;
   const year = new Date(first).getUTCFullYear();
-  if (!Number.isInteger(nights) || start < openingDate(year) || end > year + '-11-01') {
+  if (!Number.isInteger(nights) || start < openingDate(year) || end > year + '-11-01' ||
+      new Date(first).toISOString().slice(0,10) !== start || new Date(last).toISOString().slice(0,10) !== end) {
     return { error: 'closedDate' };
   }
+  if (nights < 2) return { error: 'minStay' };
   if (unavailable.some(([from, to]) => start < to && end > from)) {
     return { error: 'unavailableStay' };
   }
-  const arrival = new Date(first);
-  const month = arrival.getUTCMonth() + 1;
-  const summer = month === 7 || month === 8;
-  // September arrivals are flexible, including full weeks ending in October.
-  const fullWeeks = nights % 7 === 0 && month !== 9;
-  if (nights < 2) return { error: 'minStay' };
-  if ((summer || fullWeeks) &&
-      (arrival.getUTCDay() !== 0 || new Date(last).getUTCDay() !== 0)) {
-    return { error: summer ? 'sundayOnly' : 'weeklyOnly' };
+  // This includes weeks straddling June/July and August/September.
+  const summer = start < year + '-09-01' && end > year + '-07-01';
+  if (summer && (new Date(first).getUTCDay() !== 0 || new Date(last).getUTCDay() !== 0)) {
+    return { error: 'sundayOnly' };
   }
-  // Round the whole stay once, so displayed nightly rounding does not
-  // introduce penny differences in weekly and multi-week totals.
-  let base = 0, net = 0, discountedNights = 0;
+  let raw = 0;
   for (let t = first; t < last; t += day) {
-    const r = rate(new Date(t).toISOString().slice(0, 10));
-    if (nights < r.minimum) return { error: r.minimum === 4 ? 'fourMinimum' : 'threeMinimum' };
-    base += r.base;
-    net += nights >= 5 ? r.long : r.base;
-    if (nights >= 5 && r.eligible) discountedNights++;
+    raw += nightlyBase(new Date(t).toISOString().slice(0, 10));
   }
-  const stay = Math.round(base);
-  const discount = stay - Math.round(net);
+  const discountPercent = nights >= 5 && qualifies(start, end) ? 10 : 0;
+  // Choose the closest pre-discount cent that also preserves the advertised
+  // discounted weekly price. All displayed lines then sum to the cent.
+  const offer = Math.round(raw * (100 - discountPercent) / 100);
+  const stay = discountPercent ? Math.round(offer * 100 / (100 - discountPercent)) : offer;
+  const discount = stay - offer;
   const surchargePercent = nights === 2 ? 20 : nights === 3 ? 10 : 0;
-  const surcharge = Math.round(base * (100 + surchargePercent) / 100) - stay;
+  const surcharge = surchargePercent ? Math.round(raw * (100 + surchargePercent) / 100) - stay : 0;
+  const lodging = stay + surcharge - discount;
   const petTotal = pets * petCents;
+  // IEET accrues at check-in. Standard stays without hotel services, no prepaid tax.
   const taxedNights = Math.min(nights, 7);
+  const touristTaxCents = start < '2027-04-01' ? 175 : 250;
   const tax = adults * taxedNights * touristTaxCents;
-  const total = stay + surcharge - discount + petTotal + tax;
-  return { nights, stay, discountedNights, discount, surchargePercent, surcharge,
-    petTotal, taxedNights, tax, total };
+  const subtotal = lodging + petTotal + tax;
+  const vatPercent = nights <= 30 ? 10 : 0;
+  const vat = Math.round(subtotal * vatPercent / 100);
+  const total = subtotal + vat;
+  return { nights, stay, discountPercent, discount, surchargePercent, surcharge, lodging,
+    petTotal, taxedNights, touristTaxCents, tax, subtotal, vatPercent, vat, total };
 }

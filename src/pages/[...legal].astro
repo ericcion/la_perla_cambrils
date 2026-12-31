@@ -1,0 +1,168 @@
+---
+import '../styles/identity.css';
+import { sections, legalMenu, languages, legalPath, whatsappUrl, rtc, rentalId } from '../legal-menu.mjs';
+import es from '../legal-es.mjs';
+import ca from '../legal-ca.mjs';
+import en from '../legal-en.mjs';
+import fr from '../legal-fr.mjs';
+
+export function getStaticPaths() {
+  return Object.keys(languages).flatMap(locale => sections.map(section => ({
+    params: { legal: locale + "/" + legalMenu[locale][section][0] }, props: { locale, section }
+  })));
+}
+const { locale, section } = Astro.props;
+const menu = legalMenu[locale];
+const title = menu[section][1];
+const content = {es,ca,en,fr}[locale][section];
+const labels = {
+  es:['Borrar idioma guardado','Preferencia eliminada','Almacenamiento no disponible','Hoja oficial (PDF)','Agencia Tributaria de Cataluña'],
+  ca:['Esborra l’idioma desat','Preferència eliminada','Emmagatzematge no disponible','Full oficial (PDF)','Agència Tributària de Catalunya'],
+  en:['Clear saved language','Preference cleared','Storage unavailable','Official complaint form (PDF)','Catalan Tax Agency'],
+  fr:['Effacer la langue enregistrée','Préférence effacée','Stockage indisponible','Formulaire officiel (PDF)','Agence fiscale de Catalogne']
+}[locale];
+const contact = [menu.contact,whatsappUrl];
+const links = {
+  contact:[contact],
+  airbnb:[['La Perla · Airbnb','https://www.airbnb.es/rooms/44161267']],
+  cookies:[[menu.cookies[1], legalPath(locale,'cookies')]],
+  providers:[
+    ['WhatsApp','https://www.whatsapp.com/legal/privacy-policy-eea'],
+    ['Airbnb','https://www.airbnb.es/help/article/2859'],
+    ['Google Fonts','https://policies.google.com/privacy'],
+    ['GitHub Pages','https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'],
+    ['ChatGPT Sites','https://openai.com/policies/privacy-policy/']
+  ],
+  aepd:[contact,['AEPD','https://www.aepd.es/']],
+  atc:[[labels[4],'https://atc.gencat.cat/es/tributs/ieet/quota-tributaria/']],
+  consumer:[contact,[labels[3],'https://aplicacio.consum.gencat.cat/doc/doc_59629304_1.pdf'],['Agència Catalana del Consum','https://consum.gencat.cat/ca/consultes-i-reclamacions/reclamacio']]
+};
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <link rel="icon" href="/perla.svg" type="image/svg+xml" />
+    <link rel="preload" href="/ClashGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="referrer" content="no-referrer"/>
+    <meta name="robots" content="noindex,follow"/>
+    <link rel="canonical" href={'https://www.laperlacambrils.com'+legalPath(locale,section)} />
+    <script is:inline>
+      if (location.hostname === 'laperlacambrils.com') {
+        const url = new URL(location.href);
+        url.protocol = 'https:';
+        url.hostname = 'www.laperlacambrils.com';
+        location.replace(url.href);
+      }
+    </script>
+    <meta name="theme-color" content="#efd686"/>
+    <title>{title} · La Perla Cambrils</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={'/?lang='+locale}><img src="/logo_gris.svg" width="180" height="64" alt="La Perla Cambrils" /></a>
+        <div class="langs">
+          {Object.entries(languages).map(([code, name]) => (
+            <a href={legalPath(code,section)} lang={code} hreflang={code} title={name} aria-label={name} aria-current={code===locale?'page':undefined}>{code.toUpperCase()}</a>
+          ))}
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <aside>
+        <nav aria-label={menu.title}>
+          {sections.map(kind => <a href={legalPath(locale,kind)} aria-current={kind===section?'page':undefined}>{menu[kind][1]}</a>)}
+        </nav>
+        <a class="back" href={'/?lang='+locale+'#reserve'}>{menu.back}</a>
+      </aside>
+      <article>
+        <div class="meta"><time datetime="2026-12-30">{menu.date}</time><button id="print" type="button">{menu.print}</button></div>
+        <h1>{title}</h1>
+        {['notice','privacy'].includes(section) && <p class="draft">{menu.draft}</p>}
+        {content.map(([heading, body, widget])=>(
+          <section>
+            <h2>{heading}</h2>
+            <p>{body}</p>
+            {widget==='registration' && <dl><dt>RTC</dt><dd>{rtc}</dd><dt>NRA</dt><dd>{rentalId}</dd></dl>}
+            {links[widget] && <div class="links">{links[widget].map(([label,url])=><a href={url} rel="noreferrer noopener">{label}</a>)}</div>}
+            {widget==='clear' && <div class="links"><button type="button" id="clear" data-ok={labels[1]} data-error={labels[2]}>{labels[0]}</button><span role="status" id="result"></span></div>}
+          </section>
+        ))}
+        {section==='notice' && (
+          <section id="energia">
+            <h2>{menu.energy}</h2>
+            <p>{menu.energyDate}</p>
+            <img src="/energia.png" alt="A – G" lang="ca" width="1422" height="1071" />
+            <p>{menu.energyUse}<br/>{menu.energyCO2}</p>
+          </section>
+        )}
+        <footer><a class="back" href={'/?lang='+locale+'#reserve'}>{menu.back}</a></footer>
+      </article>
+    </main>
+    <script>
+      document.getElementById('print')?.addEventListener('click',()=>window.print());
+      const clear=document.getElementById('clear');
+      clear?.addEventListener('click',()=>{
+        const result=document.getElementById('result')!;
+        try {
+          localStorage.removeItem('perla-lang');
+          result.textContent=clear.dataset.ok || '';
+        } catch { result.textContent=clear.dataset.error || ''; }
+      });
+    </script>
+  </body>
+</html>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:var(--cream);font:1rem/1.65 'DM Sans',sans-serif}
+  .wrap{width:min(86%,1100px);margin:auto}
+  header{background:var(--canary)}
+  .bar,.meta,.langs,.links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
+  .bar{padding-block:16px}
+  h1,h2{font-family:var(--title);font-weight:500;line-height:1.07;letter-spacing:-.04em}
+  .brand{text-decoration:none}
+  small{display:block;font:600 .65rem/1.5 'DM Sans',sans-serif;letter-spacing:.13em}
+  .langs{gap:4px}
+  .langs a{display:grid;place-items:center;min-height:40px;min-width:36px;font-size:.875rem;color:inherit;text-decoration:none}
+  .langs a[aria-current],.langs a:hover{text-decoration:underline;text-underline-offset:6px}
+  main{display:grid;grid-template-columns:24% minmax(0,1fr);gap:8%;align-items:start;padding:clamp(36px,6vw,90px) 0}
+  aside{position:sticky;top:2.5rem}
+  nav{display:grid;gap:10px;margin-bottom:32px}
+  nav a{padding:6px 0;text-decoration:none;color:inherit}
+  nav a[aria-current]{font-weight:600;text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--terracotta);text-decoration-thickness:2px}
+  a,button{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  button{font:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+  a:hover,button:hover{color:var(--terracotta)}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .back,.meta,.links,dl{font-size:.91rem}
+  .meta{color:#595651}
+  h1{font-size:clamp(2.6rem,5.5vw,4.7rem);margin:.42em 0 .65em;overflow-wrap:anywhere}
+  h2{font-size:clamp(1.48rem,2.1vw,1.9rem);line-height:1.2;margin:0 0 .5em;letter-spacing:-.025em}
+  section{margin-top:2.1rem}
+  p{margin:0;max-width:70ch}
+  .draft{padding-left:16px;border-left:3px solid var(--terracotta);font-size:.94rem}
+  dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}
+  dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
+  .links{margin-top:12px;justify-content:flex-start}
+  footer{margin-top:42px;padding-top:20px;border-top:1px solid #2d2d2d33}
+  @media(max-width:780px){
+    main{display:block}aside{position:static}aside .back{display:none}
+    nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;padding-bottom:24px;border-bottom:1px solid #2d2d2d33}
+    .bar{gap:4px 8px;padding-block:16px}small{font-size:.55rem}
+    .langs a{min-width:29px}.wrap{width:89%}
+  }
+  #energia{scroll-margin:32px}
+  #energia img{display:block;width:min(100%,560px);height:auto;margin:18px 0;border-radius:10px}
+  @media print{
+    #energia img{width:10cm}
+    .langs,aside,button,footer,#result{display:none}
+    body,header{background:white;color:black;font-size:11pt}
+    main,.wrap{display:block;width:100%;padding:0}
+    h1{font-size:26pt}h2{font-size:15pt;break-after:avoid}
+    section{margin-top:16pt;break-inside:avoid}
+    p{max-width:none}
+  }
+</style>

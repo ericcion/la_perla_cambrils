@@ -1,0 +1,114 @@
+---
+import './styles/location.css';
+const stops = [
+  {
+    key:'costa',
+    es:['La Costa Dorada', 'Entre un día de playa y otro, podéis descubrir el modernismo de Reus o la Tarragona romana. También tenéis cerca el aeropuerto de Reus y el parque de PortAventura.'],
+    ca:['La Costa Daurada', 'Entre un dia de platja i un altre, podeu descobrir el modernisme de Reus o la Tàrraco romana. També teniu a prop l’aeroport de Reus i el parc de PortAventura.'],
+    en:['The Costa Dorada', 'Golden beaches line this stretch of coast near Reus and Tarragona. Reus Airport is close by, as is PortAventura if you fancy a day on the roller coasters.'],
+    fr:['La Costa Dorada', 'Près de Reus et de Tarragone, les plages de sable doré se succèdent. L’aéroport de Reus est tout proche, et PortAventura aussi, pour une journée de sensations fortes.']
+  },
+  {
+    key:'cambrils',
+    es:['Cambrils', 'Salid al paseo y seguid la costa con el mar a la derecha. En unos 30 minutos a pie llegaréis al centro de Cambrils, con sus barcas de pesca y sus terrazas junto al puerto.'],
+    ca:['Cambrils', 'Sortiu al passeig i seguiu la costa amb el mar a la dreta. En uns 30 minuts a peu arribareu al centre de Cambrils, entre les barques del port i les terrasses dels restaurants.'],
+    en:['Cambrils', 'Follow the promenade with the sea on your right. A leisurely 30-minute walk brings you to the heart of Cambrils, with fishing boats in the harbour and restaurants along the waterfront.'],
+    fr:['Cambrils', 'Suivez la promenade en gardant la mer sur votre droite. Une jolie balade de 30 minutes à pied vous mène au cœur de Cambrils, entre les bateaux du port et les terrasses des restaurants.']
+  },
+  {
+    key:'ardiaca',
+    es:['L’Ardiaca', 'Los espigones dibujan pequeñas calas de arena, por lo general más tranquilas que las playas del centro de Cambrils y de Salou. En los alrededores hay restaurantes, bares, chiringuitos y supermercados.'],
+    ca:['L’Ardiaca', 'Els espigons dibuixen petites cales de sorra, sovint més tranquil·les que les platges del centre de Cambrils i de Salou. Als voltants hi ha restaurants, bars, guinguetes i supermercats.'],
+    en:['L’Ardiaca', 'The breakwaters shelter little sandy coves, usually quieter than the beaches in central Cambrils and Salou. You’ll find restaurants, bars, beach bars and supermarkets nearby.'],
+    fr:['L’Ardiaca', 'Les épis dessinent de petites criques de sable, souvent plus calmes que les plages du centre de Cambrils et de Salou. À proximité, vous trouverez des restaurants, des bars, des bars de plage et des supermarchés.']
+  },
+  {
+    key:'perla',
+    es:['La Perla', 'Desde la terraza ya se ve el mar. Para llegar a la playa, salid del edificio a la calle de Josep Lluís Sert. A pocos pasos está el paseo marítimo. Al cruzarlo, ya pisáis la arena.'],
+    ca:['La Perla', 'Des de la terrassa ja es veu el mar. Per anar a la platja, sortiu de l’edifici pel carrer de Josep Lluís Sert. A quatre passes hi ha el passeig marítim. Només cal travessar-lo i ja sou a la sorra.'],
+    en:['La Perla', 'You can see the sea from the terrace. Step out onto Carrer de Josep Lluís Sert and walk a few steps towards the sea. Cross the promenade and you’re on the sand.'],
+    fr:['La Perla', 'Depuis la terrasse, on voit déjà la mer. Sortez de la résidence par le carrer de Josep Lluís Sert et faites quelques pas vers la mer. Traversez la promenade et vous voilà sur le sable.']
+  }
+];
+---
+<section id="ubicacion" class="atlas" aria-labelledby="atlas-title">
+  <div class="atlas-stage">
+    <div class="atlas-frame">
+      <div class="atlas-viewport"><div class="atlas-map" aria-hidden="true">
+        {stops.map(({key},i)=>(
+          <img class="atlas-layer" src={import.meta.env.BASE_URL+'mapa/'+key+'.svg'+(key==='ardiaca'?'?v=3':key==='perla'?'?v=2':'')} width="1600" height="1400" alt="" fetchpriority="low" decoding="async" style={i?'visibility:hidden':''}/>
+        ))}
+        <svg class="atlas-titles" viewBox="0 0 800 700" fill="#2d2d2d" text-anchor="middle">
+          <g class="atlas-place">
+            <text x="415" y="169">Reus</text>
+            <text x="695" y="264">Tarragona</text>
+            <text x="526" y="305" class="atlas-sm">PortAventura</text>
+            <text x="189" y="334">Cambrils</text>
+            <text x="505" y="372" class="atlas-sm">Salou</text>
+            <text class="atlas-sea" x="540" y="605" transform="rotate(-10 540 605)">Mar Mediterrani</text>
+          </g>
+          <g class="atlas-place" opacity="0">
+            <text x="598" y="216" class="atlas-lg">Cambrils</text>
+            <g transform="translate(477 442)" fill="#fff9df">
+              <circle cx="-56" cy="-21" r="4"/>
+              <path d="M-59 -14l-2 12 7 6 3 10m-11 -15 -10 14m3 -18 3 -8 8 -4 5 10 7 1" stroke="currentColor" color="#fff9df" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <text class="atlas-time" x="18" y="10">30 min</text>
+            </g>
+          </g>
+          <g class="atlas-place" opacity="0">
+            <text class="atlas-sea" x="510" y="519" transform="rotate(-29 510 519)">Platja de l’Ardiaca</text>
+          </g>
+          <g class="atlas-place" opacity="0">
+            <text x="145" y="350" class="atlas-lg">La Perla</text>
+          </g>
+          <g transform="translate(739 615)">
+            <circle r="35" stroke="#fff6dc" fill="none" opacity=".8" stroke-width="1.5"/>
+            <path d="M0 -28L10 15L0 9L-10 15Z" fill="#fff6dc"/><path d="M0 -28L10 15L0 9Z" fill="#2d2d2d"/>
+            <text y="-44" font-size="21" fill="#fff6dc" font-family="sans-serif">N</text>
+          </g>
+        </svg>
+        <svg class="atlas-grain" width="100%" height="100%">
+          <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#paper-grain)"/>
+        </svg>
+        <svg viewBox="0 0 800 700" class="atlas-clouds" fill="#fffdf5">
+          <g class="atlas-cloud">
+            <path d="M-56 94C-46 72 -39 58 -5 61C19 9 84 23 98 57C134 39 162 55 170 77C211 65 235 85 239 99H-56Z"/>
+            <path d="M5 108H103M125 108H154" stroke="#fffdf5" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g class="atlas-cloud"><path d="M609 62Q611 42 649 41C669 5 694 7 721 23C752 -39 837 -26 833 62Z"/></g>
+          <g class="atlas-cloud"><path d="M-10 690V599Q6 594 26 624Q67 605 78 652Q117 644 125 679Z"/></g>
+        </svg>
+        <div class="atlas-pin">
+          <svg viewBox="0 0 48 62" fill="none">
+            <path d="M24 59C20 52 3 36 3 24a21 21 0 1 1 42 0c0 12-17 28-21 35Z" fill="#bf4e21" stroke="#fffaf0" stroke-width="3"/>
+            <circle cx="24" cy="24" r="9" fill="#fffaf0"/>
+          </svg>
+        </div>
+      </div>
+      </div><div class="atlas-text">
+        <h2 class="eyebrow" id="atlas-title" data-t="location">Ubicación</h2>
+        <div class="atlas-stories" aria-live="polite" aria-atomic="true">
+          {stops.map(({key,...copy},i)=>(
+            <div class="atlas-story" data-atlas-copy={JSON.stringify(copy)} aria-hidden={i!==0?'true':'false'} id={'story-'+key}>
+              <h3>{copy.es[0]}</h3>
+              <p>{copy.es[1]}</p>
+            </div>
+          ))}
+        </div>
+        <div class="atlas-stops" role="group" aria-labelledby="atlas-title">
+          {stops.map(({key,es},i)=>(
+            <button type="button" aria-controls={'story-'+key} aria-pressed={i===0?'true':'false'} aria-label={es[0]} title={es[0]}><span>0{i+1}</span></button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { initAtlas } from './atlas';
+  initAtlas();
+</script>
