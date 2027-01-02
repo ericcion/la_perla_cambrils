@@ -324,8 +324,28 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
     /><link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
-    /></head
-  >
+    />
+    <style is:global>
+      /* Only the emblem at the left of the original 247.34 × 87.63 wordmark. */
+      .hero-pearl {
+        position: absolute;
+        left: 58%;
+        top: 41%;
+        transform: translate(-50%, -50%);
+        width: clamp(72px, min(7.5vw, 11svh), 156px);
+        aspect-ratio: 71 / 87.63;
+        background: url('/logo_color.svg') left center / auto 100% no-repeat;
+        filter: brightness(0) invert(1) drop-shadow(0 2px 6px #30231640);
+        pointer-events: none;
+      }
+      @media (max-width: 850px) {
+        .hero-pearl {left: 50%;top: 26%;width: 64px}
+      }
+      @media (max-width: 640px) {
+        .hero-pearl {top: calc(var(--shore-height) * .35);width: clamp(55px, 16vw, 76px)}
+      }
+    </style>
+  </head>
   <body>
     <header>
       <a class="brand" href="#top"><img src="/logo_color.svg" width="140" height="50" alt="La Perla Cambrils" /></a>
@@ -360,7 +380,9 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
         <img
           src={import.meta.env.BASE_URL + 'hero-beach-sunset.png'}
           alt="Pareja frente al Mediterráneo"
-        /><div class="shade"></div><div class="hero-copy">
+        /><div class="shade"></div>
+        <span class="hero-pearl" aria-hidden="true"></span>
+        <div class="hero-copy">
           <p class="eyebrow" data-t="kicker">PRIMERA LÍNEA · CAMBRILS</p><h1>
             La Perla<br /><em>Cambrils</em>
           </h1><p data-t="hero">
@@ -577,7 +599,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
             <p class="guest-note" id="pet-note" data-t="petNote" hidden>22€ por mascota y estancia, IVA incluido para estancias de hasta 30 noches.</p>
             <p class="guest-note" id="assistance-note" data-info="assistance" hidden>{legalMenu.es.assistance}</p>
           </div>
-          <p class="night-note" data-t="nightNote">Precio por noche con IVA y limpieza. La tasa turística se calcula al elegir fechas. Suplemento del 20 % por 2 noches y del 10 % por 3 noches.</p>
+          <p class="night-note" data-t="nightNote">Precio por noche con IVA y limpieza. La tasa turística se calcula al elegir fechas.</p>
           <div id="week" class="week" aria-hidden="true"></div>
           <div id="days" class="days" role="group" aria-labelledby="month"></div>
           <p class="legend">
@@ -970,8 +992,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           closedDate: 'Fuera de temporada',
           exitOnly: 'Solo salida',
           directCta: 'Consultar por WhatsApp',
-          shortStay: 'Estancia corta',
-          nightNote: "Precio por noche con IVA y limpieza. La tasa turística se calcula al elegir fechas. Suplemento del 20 % por 2 noches y del 10 % por 3 noches.",
+          nightNote: "Precio por noche con IVA y limpieza. La tasa turística se calcula al elegir fechas.",
           stayRule: "Julio y agosto se reservan por semanas, de domingo a domingo. El resto del año, llegada cualquier día y mínimo 2 noches.",
           previousMonth: 'Mes anterior',
           nextMonth: 'Mes siguiente',
@@ -1014,8 +1035,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           closedDate: 'Fora de temporada',
           exitOnly: 'Només sortida',
           directCta: 'Consulta per WhatsApp',
-          shortStay: 'Estada curta',
-          nightNote: "Preu per nit amb IVA i neteja. La taxa turística es calcula en triar les dates. Suplement del 20 % per 2 nits i del 10 % per 3 nits.",
+          nightNote: "Preu per nit amb IVA i neteja. La taxa turística es calcula en triar les dates.",
           stayRule: "Al juliol i a l’agost, setmanes de diumenge a diumenge. La resta de l’any, arribada qualsevol dia i mínim 2 nits.",
           previousMonth: 'Mes anterior',
           nextMonth: 'Mes següent',
@@ -1058,8 +1078,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           closedDate: 'Hors saison',
           exitOnly: 'Départ uniquement',
           directCta: 'Contacter sur WhatsApp',
-          shortStay: 'Court séjour',
-          nightNote: "Prix par nuit, TVA et ménage inclus. Taxe de séjour calculée selon vos dates. Supplément de 20 % pour 2 nuits et de 10 % pour 3 nuits.",
+          nightNote: "Prix par nuit, TVA et ménage inclus. Taxe de séjour calculée selon vos dates.",
           stayRule: "En juillet et août, réservation à la semaine du dimanche au dimanche. Les autres mois, arrivée libre et séjour de 2 nuits minimum.",
           previousMonth: 'Mois précédent',
           nextMonth: 'Mois suivant',
@@ -1102,8 +1121,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
           closedDate: 'Out of season',
           exitOnly: 'Check-out only',
           directCta: 'Contact us on WhatsApp',
-          shortStay: 'Short stay',
-          nightNote: "Nightly rate includes VAT and cleaning. Tourist tax is calculated when you select dates. Add 20% for 2 nights or 10% for 3 nights.",
+          nightNote: "Nightly rate includes VAT and cleaning. Tourist tax is calculated when you select dates.",
           stayRule: "July and August are booked in full weeks, Sunday to Sunday. In other months, arrive any day and stay at least 2 nights.",
           previousMonth: 'Previous month',
           nextMonth: 'Next month',
@@ -1304,7 +1322,7 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
             selection.textContent = legalMenu[lang].limit;
             inquiryLines.push(formatDate(selectStart) + ' → ' + formatDate(selectEnd), party);
           } else {
-            const { nights, stay, discount, surcharge, surchargePercent, petTotal,
+            const { nights, stay, discount, petTotal,
               taxedNights, touristTaxCents, tax, subtotal, vatPercent, vat, total } = result;
             const dates = formatDate(selectStart) + ' → ' + formatDate(selectEnd) + ' · ' + nights + ' ' + l.nights;
             selection.textContent = dates;
@@ -1312,7 +1330,6 @@ const languages = { ca: 'Català', es: 'Español', fr: 'Français', en: 'English
             const items = [
               [l.stayConcept + ' · ' + nights + ' ' + l.nights, money(stay), 'stay-line'],
             ];
-            if (surcharge) items.push([l.shortStay + ' · +' + surchargePercent + '%', '+' + money(surcharge), 'fee-line']);
             if (discount) items.push([l.discount, '−' + money(discount), 'discount-line']);
             if (pets) items.push([l.petsConcept + ' · ' + pets + ' × ' + money(petCents), money(petTotal), 'pets-line']);
             items.push([l.touristTaxConcept + ' · ' + adults + ' × ' + taxedNights + ' × ' + money(touristTaxCents), money(tax), 'tax-line']);
