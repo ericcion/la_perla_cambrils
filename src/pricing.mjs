@@ -39,7 +39,7 @@ export function sundayRequired(iso) {
 }
 
 const specials = [
-  // Start, checkout, accommodation per night before the short-stay surcharge.
+  // Start, checkout, fixed nightly rates. The higher applicable rate wins, never stack premiums.
   ['2027-03-25', '2027-03-29', net(170)],
   ['2027-04-01', '2027-04-04', net(420 / 3 / 1.1)],
   ['2027-04-22', '2027-04-25', net(400 / 3)],
@@ -47,12 +47,16 @@ const specials = [
   ['2027-06-23', '2027-06-27', net(750 / 4)],
   ['2027-09-10', '2027-09-12', net(415 / 2 / 1.2)],
   ['2027-10-08', '2027-10-12', net(140)],
+  ['2027-10-31', '2027-11-01', regular(795) / 7 * 1.10], // All Saints’ Eve
 ];
 
 function nightlyBase(iso) {
   const special = specials.find(([from, to]) => from <= iso && iso < to);
   const md = iso.slice(5);
-  const rate = special ? special[2] : rates.findLast(([start]) => md >= start)?.[1] / 7;
+  const base = rates.findLast(([start]) => md >= start)?.[1] / 7;
+  const weekday = new Date(iso).getUTCDay();
+  const weekend = (weekday === 5 || weekday === 6) && (md < '06-01' || md >= '09-01');
+  const rate = Math.max(special?.[2] ?? 0, weekend ? base * 1.10 : base);
   return Math.min(rate, weeklyLimit / 7);
 }
 
@@ -97,9 +101,7 @@ export function priceStay(start, end, adults = 0, pets = 0) {
   const offer = Math.round(raw * (100 - discountPercent) / 100);
   const stay = discountPercent ? Math.round(offer * 100 / (100 - discountPercent)) : offer;
   const discount = stay - offer;
-  const surchargePercent = nights === 2 ? 20 : nights === 3 ? 10 : 0;
-  const surcharge = surchargePercent ? Math.round(raw * (100 + surchargePercent) / 100) - stay : 0;
-  const lodging = stay + surcharge - discount;
+  const lodging = stay - discount;
   const petTotal = pets * petCents;
   // IEET accrues at check-in. Standard stays without hotel services, no prepaid tax.
   const taxedNights = Math.min(nights, 7);
@@ -109,6 +111,6 @@ export function priceStay(start, end, adults = 0, pets = 0) {
   const vatPercent = nights <= 30 ? 10 : 0;
   const vat = Math.round(subtotal * vatPercent / 100);
   const total = subtotal + vat;
-  return { nights, stay, discountPercent, discount, surchargePercent, surcharge, lodging,
+  return { nights, stay, discountPercent, discount, lodging,
     petTotal, taxedNights, touristTaxCents, tax, subtotal, vatPercent, vat, total };
 }

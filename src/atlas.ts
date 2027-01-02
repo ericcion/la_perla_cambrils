@@ -14,6 +14,39 @@ export function initAtlas(){
   const ease = (v:number) => {const t=clamp(v);return t*t*(3-2*t)};
   const last = layers.length - 1;
   let active = 0, prev = -1, frame = 0;
+  // This overlay uses the same local coordinates as the building and street.
+  const walk = root.querySelector<SVGGElement>('.beach-walk')!;
+  const path = walk.querySelector<SVGPathElement>('.walk-progress')!;
+  const point = walk.querySelector<SVGCircleElement>('.walk-point')!;
+  const parasol = walk.querySelector<SVGGElement>('.beach-parasol')!;
+  const length = path.getTotalLength();
+  path.setAttribute('stroke-dasharray', String(length));
+  let walking = false, walkFrame = 0;
+  function paintWalk(elapsed:number) {
+    const progress = ease((elapsed - 100) / 1600);
+    const pos = path.getPointAtLength(length * progress);
+    path.setAttribute('stroke-dashoffset', String(length * (1-progress)));
+    point.setAttribute('cx',String(pos.x));
+    point.setAttribute('cy',String(pos.y));
+    const f = clamp((elapsed - 1700) / 600);
+    const opening = ease(f) + .13 * Math.sin(Math.PI * ease(f)) * Math.sin(Math.PI * f);
+    point.setAttribute('opacity', String(1-ease(f*2)));
+    parasol.setAttribute('transform', 'rotate('+(-32*(1-ease(f)))+') scale('+opening+')');
+  }
+  function showWalk(visible:boolean, replay=false) {
+    if (walking === visible && !replay) return;
+    walking = visible;
+    cancelAnimationFrame(walkFrame);
+    walk.setAttribute('visibility',visible?'visible':'hidden');
+    if (!visible) return;
+    if (reduced.matches) {paintWalk(2300);return}
+    const start = performance.now();
+    function tick(now:number) {
+      paintWalk(now-start);
+      if (now-start < 2300) walkFrame = requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
   function translate(){
     cards.forEach((card,i)=>{
       const copy=JSON.parse(card.dataset.atlasCopy!);
@@ -53,6 +86,7 @@ export function initAtlas(){
       }
       labels[i].style.opacity=String(i===step ? 1-ease(z*4) : i===step+1 ? ease(z*4-3) : 0);
     });
+    showWalk(current===last && z>=(walking ? .94 : .999));
     const textFade=1-ease(Math.abs(z-.5)*4);
     cards[active].style.opacity=String(1-textFade*.8);
     cards[active].style.transform='translateY('+((z<.5?-1:1)*9*textFade)+'px)';
@@ -97,6 +131,7 @@ export function initAtlas(){
   }
   function schedule(){ if(!frame) frame=requestAnimationFrame(update) }
   buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+    if(i===last && walking) showWalk(true,true);
     if(reduced.matches){draw(i);return}
     const top=window.scrollY+root.getBoundingClientRect().top+(root.offsetHeight-stage.offsetHeight)*i/last;
     window.scrollTo({top,behavior:'smooth'});
@@ -110,6 +145,7 @@ export function initAtlas(){
     cancelAnimationFrame(settling);
     settling=0;
     target=active;
+    if(walking) showWalk(true,true);
     if(reduced.matches)draw(active);
     else schedule();
   });

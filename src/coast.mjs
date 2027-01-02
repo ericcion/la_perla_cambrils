@@ -1,4 +1,4 @@
-import { mapZoom } from './atlas-scale.mjs';
+import { mapZoom, homeScale } from './atlas-scale.mjs';
 
 // Four original illustrated maps. Coordinates share a common registration point at (300,400).
 // The extra bleed lets the next drawing appear while the camera is still approaching.
@@ -152,7 +152,7 @@ function port(){
     use('boat',598,391,.75)+use('boat',674,307,.33)+use('boat',484,567,1.24,-3)+use('boat',742,508,.68,5)+use('gulls',361,485,1.08)+use('gulls',566,512,.69);
 }
 // Both map scales use the same roof, pool, entrance and parking court.
-const homeScale=.86;
+
 function residentialPlot(){
   // One continuous, faceted block around the pool. Its two wings share
   // a ridge and all their vertices, so there are no overlapping villas.
@@ -238,7 +238,6 @@ function beach(){
 function home(){
   // Carrer de Josep Lluís Sert west, Carrer Massó east. Foreground faces the water.
   const coast='M-470 1050L-90 720L176 559L355 464L631 303L960 113L1360 -180';
-  const lane='M-64 -68H-104Q-122 -68 -122 -50V62Q-122 75 -109 75H-85Q-73 75 -73 87V166';
   const block=group(300,400,homeScale,-30,
     rect(-620,-809,1750,873,'#d7c79d')+
     rect(-96,-550,434,603,'#a4b96c',5)+rect(-85,-354,405,380,'#c4c87a')+
@@ -254,7 +253,6 @@ function home(){
     path('M-732 216Q-239 246 11 222T878 226','#ffefc2',10)+
     path('M-732 232Q-239 262 11 238T878 242',paper,3)+
     path('M-105 271q45 8 88 -2t76 -9m65 7q90 -24 131 -11t140 -4m-302 57q49 -3 102 -16m30 7q114 -9 169 -3','#d8f6df',4,'opacity=".7"')+
-    route(lane,6)+dot(-64,-68,7,paper)+dot(-64,-68,4,brick)+dot(-73,166,11,paper)+dot(-73,166,7,brick)+
     cluster([[-220,113],[-44,26,.67],[13,111,.79],[190,110,.75],[359,113,.91],[505,112,1.12]],'fan')+
     cluster([[-324,113,1.5],[-293,112],[-276,113],[-146,110,1.16],[129,43,.93],[232,106,.9],[250,108,.8],[262,105],[315,42,1.33],[582,111,1.45]],'bush')+
     cluster([[-146,168,.91],[132,180],[342,153,1.09],[401,176,.85],[523,147,1.04]],'sunshade')+
